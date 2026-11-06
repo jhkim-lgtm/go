@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-06T00:09:37.984064+09:00",
+ "updatedAt": "2026-11-06T12:08:58.692525+09:00",
  "month": "2026-11",
  "scope": "자체 집행 팔로워 성장 광고만 집계 (시승 리드 등 별도 캠페인 제외)",
  "accounts": [
@@ -8,13 +8,13 @@
    "label": "1%CLUB (@1club.kr)",
    "yesterday": {
     "date": "2026-11-05",
-    "spend": 74505
+    "spend": 74543
    },
    "todayPartial": {
     "date": "2026-11-06",
-    "spend": 0
+    "spend": 36407
    },
-   "mtdSpend": 431279,
+   "mtdSpend": 467724,
    "planDaily": 100000,
    "planNote": "챔피언 5만 + 신규 테스트 최대 5만"
   },
@@ -23,19 +23,19 @@
    "label": "롤스로이스 (@rollsroycecarsseoul)",
    "yesterday": {
     "date": "2026-11-05",
-    "spend": 410942
+    "spend": 412555
    },
    "todayPartial": {
     "date": "2026-11-06",
-    "spend": 240
+    "spend": 156172
    },
-   "mtdSpend": 1965972,
+   "mtdSpend": 2123517,
    "planDaily": 100000,
    "planNote": "챔피언 5만 + 신규 테스트 최대 5만 (통상 5~7만)"
   }
  ],
  "totals": {
-  "yesterday": 485447,
-  "mtdSpend": 2397251
+  "yesterday": 487098,
+  "mtdSpend": 2591241
  }
 }
