@@ -60,18 +60,17 @@
   }
   restoreLocal();
 
-  function restorePreviousPage() {
+  function restorePreviousPage(allowed) {
     if (location.origin!==editorURL.origin || !/^\/kit-editions\/(?:index\.html)?$/.test(location.pathname)) return;
     const params=new URLSearchParams(location.hash.slice(1));
     if (!params.has("resume")) return;
     let anchor="";
     try {
       const incoming=JSON.parse(params.get("resume"));
-      const allowed=new Set(["restore-5","restore-6","restore-type","hero","case-fashion","case-wine","case-travel","case-tech","outcomes","rate2027","process",...Array.from({length:13},(_,i)=>"restore-"+(100+i))]);
-      for (const [id,value] of (Array.isArray(incoming.notes)?incoming.notes:[]).slice(0,24)) {
+      for (const [id,value] of (Array.isArray(incoming.notes)?incoming.notes:[]).slice(0,allowed.size)) {
         if (allowed.has(id) && typeof value==="string" && value.length<=5000) notes.set(id,value);
       }
-      for (const [id,value] of (Array.isArray(incoming.edits)?incoming.edits:[]).slice(0,24)) {
+      for (const [id,value] of (Array.isArray(incoming.edits)?incoming.edits:[]).slice(0,allowed.size)) {
         if (allowed.has(id) && typeof value==="boolean") edits.set(id,value);
       }
       if (/^[a-z][a-z0-9-]{0,60}$/i.test(incoming.anchor||"")) anchor=incoming.anchor;
@@ -79,7 +78,6 @@
     } catch {}
     history.replaceState(null,"",location.pathname+location.search+(anchor?"#"+anchor:""));
   }
-  restorePreviousPage();
 
   const checks = new Map();
   let busy = false;
@@ -283,11 +281,15 @@
       box.checked = draft.has(id);
       box.disabled = busy || Boolean(pending) || forced;
       const restore = box.dataset.group === "applied";
-      box.parentElement.querySelector(".check-text").textContent = restore ? "이전 장표 사용" : (box.checked ? "제안 선택됨" : "제안 선택");
+      const firstEdition = box.hasAttribute("data-first-edition");
       const hasLatest = publishedEdition?.previewIds?.includes(id);
+      box.parentElement.hidden = firstEdition && !hasLatest && !box.checked;
+      box.parentElement.querySelector(".check-text").textContent = restore
+        ? (firstEdition ? "최초 발행본 사용" : "이전 장표 사용")
+        : (box.checked ? "제안 선택됨" : "제안 선택");
       const savedSide = hasLatest ? "after" : (restore === Boolean(publicSelected?.has(id)) ? "before" : "after");
       for (const label of cards.get(id).querySelectorAll(".current-label")) {
-        label.hidden = !hasLatest && !publicSelected || label.dataset.side !== savedSide;
+        label.hidden = firstEdition || (!hasLatest && !publicSelected) || label.dataset.side !== savedSide;
         label.textContent = id === "rate2027" && publicSelected?.has(id) && Date.now() < rateEffective ? "2027년 예약" : "현재 공개본";
       }
       const {field,button,message,other,otherText} = editors.get(id);
@@ -638,6 +640,7 @@
   });
 
   function sideLabel(item, side) {
+    if (item.firstEdition) return side === "before" ? "최초 발행본" : "최신 발행본";
     if (side === "before") return "이전 장표";
     return item.group === "applied" ? "이번 수정안" : "제안 장표";
   }
@@ -753,7 +756,11 @@
       const check = element("input");
       check.type = "checkbox";
       check.dataset.group = item.group;
-      const action = item.group === "applied" ? "이전 장표 사용" : "제안 선택";
+      if (item.firstEdition) {
+        check.dataset.firstEdition = item.firstEdition;
+        label.hidden = true;
+      }
+      const action = item.firstEdition ? "최초 발행본 사용" : item.group === "applied" ? "이전 장표 사용" : "제안 선택";
       check.setAttribute("aria-label", item.title + " " + action);
       check.addEventListener("change", () => {
         if (check.checked === saved.has(item.id)) edits.delete(item.id);
@@ -830,6 +837,7 @@
           || !["applied", "option"].includes(item.group) || !safeURL(item.before) || !safeURL(item.after)) throw new Error("Invalid slide");
       seen.add(item.id);
     }
+    restorePreviousPage(seen);
     items = data.items;
     for (const item of items) item.catalogAfter = item.after;
     for (const map of [notes, edits]) for (const id of map.keys()) if (!seen.has(id)) map.delete(id);

@@ -12,10 +12,12 @@
   if (owner && /^[a-zA-Z0-9_-]{20,256}$/.test(owner)) fragment.set("owner",owner);
   const anchor=/^#[a-z][a-z0-9-]{0,60}$/i.test(location.hash) ? location.hash.slice(1) : "";
   const notes=new Map(), edits=new Map();
+  const cardIds=new Set(["restore-5","restore-6","restore-type","hero","case-fashion","case-wine","case-travel","case-tech","outcomes","rate2027","process",
+    ...Array.from({length:13},(_,i)=>"restore-"+(100+i)),"restore-116","restore-117","restore-118"]);
   function take(pairs, values, text) {
     if (!Array.isArray(pairs)) return;
-    for (const pair of pairs.slice(0,24)) {
-      if (!Array.isArray(pair) || !/^[a-z][a-z0-9-]{0,59}$/.test(pair[0])) continue;
+    for (const pair of pairs) {
+      if (!Array.isArray(pair) || !cardIds.has(pair[0])) continue;
       if (text ? typeof pair[1]!=="string" || pair[1].length>5000 : typeof pair[1]!=="boolean") continue;
       values.set(pair[0],pair[1]);
     }
