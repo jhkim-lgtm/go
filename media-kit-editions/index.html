@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f2ed">
+  <title>매체소개서 편집 검토 | 1%CLUB</title>
+  <link rel="icon" href="../media-kit/assets/favicon.ico">
+  <link rel="stylesheet" href="./review.css">
+  <script src="./review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#review-main">본문 바로가기</a>
+  <header class="publication-head">
+    <div class="shell mast">
+      <a class="wordmark" href="../media-kit/" aria-label="1%CLUB 공개 매체소개서"><img src="../media-kit/assets/wordmark.png" width="1123" height="213" alt="1%CLUB"></a>
+      <nav aria-label="검토 페이지 탐색">
+        <a href="#applied">반영된 수정</a>
+        <a href="#options">제안 선택</a>
+        <a href="#references">참고 자료</a>
+      </nav>
+    </div>
+  </header>
+  <main id="review-main" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="folio" lang="en">Media Kit <i> / </i> Editorial Review</p>
+        <h1 id="page-title">매체소개서 편집 검토</h1>
+      </div>
+      <div class="intro-copy"><p>장표의 이전 모습과 수정안을 비교하고, 공개 매체소개서에 담을 제안을 선택하세요.</p>
+        <a class="text-link" href="../media-kit/" target="_blank" rel="noopener noreferrer">공개 매체소개서 열기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <div id="load-notice" class="notice" role="status">장표를 불러오는 중입니다.</div>
+    <div id="review-body" hidden>
+      <div class="filters">
+        <span id="filter-label">분야</span>
+        <div id="categories" role="group" aria-labelledby="filter-label"></div>
+      </div>
+      <section class="review-section" id="applied" aria-labelledby="applied-title">
+        <div class="section-head"><h2 id="applied-title">반영된 수정</h2><span id="applied-count"></span></div>
+        <p class="section-note">이전 사진이나 구성을 쓰고 싶은 장표는 ‘이전 장표 사용’을 선택하세요. 선택을 해제하면 이번 수정안이 적용됩니다.</p>
+        <div id="applied-cards"></div>
+      </section>
+      <section class="review-section" id="options" aria-labelledby="options-title">
+        <div class="section-head"><h2 id="options-title">선택 가능한 제안</h2><span id="option-count"></span></div>
+        <p class="section-note">채택할 제안을 골라 한 번에 반영하세요. 이미 채택한 제안을 해제하면 해당 장표는 이전 구성으로 돌아갑니다.</p>
+        <div id="option-cards"></div>
+      </section>
+      <details class="retained" id="retained" hidden>
+        <summary id="retained-title"></summary>
+        <div id="retained-list"></div>
+      </details>
+      <section class="references" id="references" aria-labelledby="refs-title">
+        <div class="section-head"><h2 id="refs-title">참고한 매체소개서</h2></div>
+        <div id="reference-list"></div>
+      </section>
+    </div>
+  </main>
+  <aside class="action-bar" aria-label="장표 선택과 반영" hidden>
+    <div class="shell action-inner">
+      <div class="action-state"><strong id="selection-count"></strong><span role="status" id="selection-status" aria-live="polite"></span></div>
+      <div class="actions">
+        <button type="button" class="quiet" id="reset" hidden>선택 되돌리기</button>
+        <button type="button" class="quiet" id="retry-state" hidden>다시 연결</button>
+        <button type="button" class="apply" id="save" hidden>선택 반영</button>
+      </div>
+    </div>
+  </aside>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <strong id="lightbox-title"></strong>
+      <button class="close" type="button" aria-label="확대 보기 닫기">닫기 <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="lightbox-tabs" role="group" aria-label="확대할 장표">
+      <button type="button" data-side="before">이전</button><button type="button" data-side="after">수정안</button>
+      <a id="full-image" class="text-link" target="_blank" rel="noopener noreferrer">원본 크기로 열기 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="lightbox-stage"><img id="lightbox-image" alt=""></div>
+  </dialog>
+  <noscript><p class="shell notice">장표 비교와 선택을 사용하려면 브라우저의 자바스크립트를 켜주세요.</p></noscript>
+</body>
+</html>

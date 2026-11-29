@@ -1,0 +1,48 @@
+[
+  {
+    "key": "case-fashion",
+    "page": 58,
+    "mode": "replaceCard",
+    "match": "DROHMKJEvx4",
+    "html": "<article class=\"rv-case kit-edition-case\" data-metrics-observed=\"2026-11-29\"><div class=\"rv-logo-slot\"><span class=\"rv-logo-name kit-edition-brand\">Suitsupply</span></div><h3 class=\"rv-bar\">Fashion · Flagship</h3><a class=\"rv-case-link\" href=\"https://www.instagram.com/reel/DV8j2Qfiaet/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Suitsupply · Suit styling at the Hannam flagship · View post\"><img class=\"rv-post\" src=\"../media-kit-editions/variants/assets/DV8j2Qfiaet.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"></a><h4 class=\"rv-post-title\">Suit styling at the Hannam flagship</h4><dl class=\"rv-metrics\" data-observed=\"Meta · Observed 2026.11.29\"><div><dt>Views</dt><dd>135,363</dd></div><div><dt>Shares</dt><dd>754</dd></div><div><dt>Saves</dt><dd>71</dd></div></dl></article>"
+  },
+  {
+    "key": "case-wine",
+    "page": 62,
+    "mode": "replaceCard",
+    "match": "DQrBubACYvw",
+    "html": "<article class=\"rv-case kit-edition-case\" data-metrics-observed=\"2026-11-29\"><div class=\"rv-logo-slot\"><span class=\"rv-logo-name kit-edition-brand\">Jack Daniel’s</span></div><h3 class=\"rv-bar\">Spirits · Product launch</h3><a class=\"rv-case-link\" href=\"https://www.instagram.com/p/DHYVBz4PhzF/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Jack Daniel’s · Bonded Whiskey arrives in Korea · View post\"><img class=\"rv-post\" src=\"../media-kit-editions/variants/assets/DHYVBz4PhzF.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"></a><h4 class=\"rv-post-title\">Bonded Whiskey arrives in Korea</h4><dl class=\"rv-metrics\" data-observed=\"Meta · Observed 2026.11.29\"><div><dt>Views</dt><dd>145,327</dd></div><div><dt>Shares</dt><dd>1,307</dd></div><div><dt>Saves</dt><dd>81</dd></div></dl></article>"
+  },
+  {
+    "key": "case-travel",
+    "page": 63,
+    "mode": "replaceCard",
+    "match": "DNNQ2_MTU7D",
+    "html": "<article class=\"rv-case kit-edition-case\" data-metrics-observed=\"2026-11-29\"><div class=\"rv-logo-slot\"><span class=\"rv-logo-name kit-edition-brand\">Tourism Authority of Thailand</span></div><h3 class=\"rv-bar\">Travel · Destination feature</h3><a class=\"rv-case-link\" href=\"https://www.instagram.com/p/DdVTj-VCY--/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Tourism Authority of Thailand · Five ways to explore the nature of Krabi · View post\"><img class=\"rv-post\" src=\"../media-kit-editions/variants/assets/DdVTj-VCY--.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"></a><h4 class=\"rv-post-title\">Five ways to explore the nature of Krabi</h4><dl class=\"rv-metrics\" data-observed=\"Meta · Observed 2026.11.29\"><div><dt>Views</dt><dd>386,613</dd></div><div><dt>Shares</dt><dd>1,914</dd></div><div><dt>Saves</dt><dd>332</dd></div></dl></article>"
+  },
+  {
+    "key": "case-tech",
+    "page": 67,
+    "mode": "replaceCard",
+    "match": "DVxuN44CQ4Y",
+    "html": "<article class=\"rv-case kit-edition-case\" data-metrics-observed=\"2026-11-29\"><div class=\"rv-logo-slot\"><img class=\"rv-advertiser-logo\" src=\"./assets/advertisers/higgsfield.png\" alt=\"\"></div><h3 class=\"rv-bar\">Technology · Generative AI</h3><a class=\"rv-case-link\" href=\"https://www.instagram.com/p/DVGDtkriTNI/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Higgsfield · A fashion editorial created with SOUL 2.0 · View post\"><img class=\"rv-post\" src=\"../media-kit-editions/variants/assets/DVGDtkriTNI.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"></a><h4 class=\"rv-post-title\">A fashion editorial created with SOUL 2.0</h4><dl class=\"rv-metrics\" data-observed=\"Meta · Observed 2026.11.29\"><div><dt>Views</dt><dd>254,593</dd></div><div><dt>Shares</dt><dd>1,515</dd></div><div><dt>Saves</dt><dd>3,094</dd></div></dl></article>"
+  },
+  {
+    "key": "outcomes",
+    "page": 65,
+    "mode": "after",
+    "html": "<section class=\"kit-edition-insert kit-outcomes\" data-option=\"outcomes\"><h2>What did readers do next?</h2><div class=\"kit-evidence-grid\"><article><img src=\"../media-kit-editions/variants/assets/DVGDtkriTNI.webp\" alt=\"\" loading=\"lazy\"><div><p class=\"kit-edition-byline\">Post activity measured by the platform</p><h3>Higgsfield SOUL 2.0</h3><dl class=\"kit-results\"><div><dt>Saves</dt><dd>3,094</dd></div><div><dt>Shares</dt><dd>1,515</dd></div></dl><p class=\"kit-evidence-source\">Published Feb 23, 2026 · @1club.kr Meta Insights · cumulative to Nov 29, 2026</p><a class=\"kit-edition-link\" href=\"https://www.instagram.com/p/DVGDtkriTNI/\" target=\"_blank\" rel=\"noopener noreferrer\">View post ↗</a></div></article><article><img src=\"../media-kit-editions/variants/assets/outcome-tu-space.webp\" alt=\"\" loading=\"lazy\"><div><p class=\"kit-edition-byline\">Referrals recorded by the clinic</p><h3>MyFirstKorea × TU Dental</h3><dl class=\"kit-results\"><div><dt>international patients</dt><dd>2</dd></div></dl><p class=\"kit-evidence-source\">In its August 2026 tally, the clinic confirmed visits from two international patients referred by MyFirstKorea.</p><a class=\"kit-edition-link\" href=\"https://www.instagram.com/p/DauKG6RETIi/\" target=\"_blank\" rel=\"noopener noreferrer\">View published story ↗</a></div></article></div><footer><p class=\"kit-edition-note\">We report bookings or visits when the referral route and reporting period are documented. The individual post’s contribution could not be isolated.</p></footer></section>"
+  },
+  {
+    "key": "rate2027",
+    "page": 48,
+    "mode": "after",
+    "html": "<section class=\"kit-edition-insert kit-rates\" data-option=\"rate2027\"><header><p class=\"kit-edition-byline\">@1club.kr · New bookings · Prices in KRW, excluding VAT</p><h2>2027 add-ons for the Korea channel</h2></header><div class=\"kit-rate-grid\"><article><div class=\"kit-rate-art\"><img src=\"./assets/paid-wooyoungmi.webp\" loading=\"lazy\" alt=\"\"></div><div class=\"kit-rate-copy\"><h3>Event Plus</h3><p>From event coverage to a booking page</p><strong>₩6,500,000</strong><ul><li>Event Set ₩6,000,000</li><li>Instagram Story landing-page link ₩500,000</li></ul></div></article><article><div class=\"kit-rate-art\"><img src=\"./assets/plan-basic-michelin-web.webp\" loading=\"lazy\" alt=\"\"></div><div class=\"kit-rate-copy\"><h3>Basic Plus</h3><p>One Reel across three channels</p><strong>₩12,500,000</strong><ul><li>Basic ₩11,500,000</li><li>YouTube Shorts repost ₩500,000</li><li>TikTok repost ₩500,000</li></ul></div></article></div><footer><p class=\"kit-edition-note\">Content reuse rights and Instagram co-authoring are each an additional ₩2,000,000.</p><a class=\"kit-edition-link\" href=\"#slide-84\">View the standard rates ↗</a></footer></section>"
+  },
+  {
+    "key": "process",
+    "page": 49,
+    "mode": "after",
+    "html": "<section class=\"kit-edition-insert kit-process\" data-option=\"process\"><div class=\"kit-edition-copy\"><h2>Three things to prepare for your campaign</h2><ol><li><h3>The brief</h3><p>Share the objective, audience, launch date and preferred publishing window.</p></li><li><h3>Assets and usage rights</h3><p>Send logos, images, required credits and the approved channels and usage period.</p></li><li><h3>Measurement plan</h3><p>Agree on the action to track and who can verify tracking links, RSVPs or bookings.</p></li></ol><p class=\"kit-edition-note\">After publication, we share original post links by channel and the metrics each platform makes available.</p></div><div class=\"kit-process-photo\"><img src=\"./assets/chapters/editorial-owned-media.webp\" alt=\"\" loading=\"lazy\"></div></section>"
+  }
+]

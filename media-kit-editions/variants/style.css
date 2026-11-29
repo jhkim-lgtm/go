@@ -1,0 +1,106 @@
+#deck-host .kit-edition-case .kit-edition-brand {
+  color: #f3f0eb; font-family: "Didot", "Bodoni 72", "Bodoni MT", "Times New Roman", serif;
+  font-size: clamp(17px, 1.76cqw, 27px); font-weight: 500; letter-spacing: -.035em;
+}
+#deck-host .rv-cases .kit-edition-case .rv-metrics {
+  grid-template-columns: repeat(3,minmax(0,1fr)); align-self: start;
+}
+#deck-host .rv-cases .kit-edition-case .rv-metrics dd { font-size: 1.57cqw; }
+#deck-host .kit-edition-case .rv-metrics::after {
+  content: attr(data-observed); grid-column: 1 / -1; font-size: .77cqw;
+  letter-spacing: .015em; color: #aaa69e; line-height: 1.2; margin-top: .4cqw;
+}
+#deck-host .kit-edition-insert {
+  box-sizing: border-box; container-type: inline-size; display: block; position: relative;
+  margin: 4px 0 0; padding: 4.2% 5%; background: #f0ede6; color: #211e1a;
+  font-family: "Review Pretendard", "Helvetica Neue", Arial, "Review Noto Sans JP", sans-serif;
+  font-synthesis: none;
+  line-height: 1.48; word-break: keep-all; overflow-wrap: anywhere;
+}
+#deck-host .kit-edition-insert *, #deck-host .kit-edition-insert *::before { box-sizing: border-box; }
+#deck-host .kit-edition-insert :is(h2,h3,p,dl,dt,dd,ol,ul) { margin: 0; }
+#deck-host .kit-edition-insert h2 {
+  font-size: clamp(28px, 3.65cqw, 48px); line-height: 1.13; font-weight: 650; letter-spacing: -.056em;
+}
+#deck-host .kit-edition-insert .kit-edition-byline {
+  color: #635d54; font-size: clamp(12px,1.25cqw,17px); font-weight: 600; line-height: 1.45;
+}
+#deck-host .kit-edition-insert .kit-edition-note {
+  color: #524d46; font-size: clamp(13px,1.27cqw,18px); line-height: 1.55;
+}
+#deck-host .kit-edition-insert .kit-edition-link {
+  display: inline-block; color: inherit; text-decoration: underline; text-underline-offset: .2em;
+  font-size: clamp(13px,1.16cqw,16px); font-weight: 600;
+}
+#deck-host .kit-edition-insert .kit-edition-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#deck-host .kit-edition-insert footer { border-top: 1px solid #b8b1a6; padding-top: 1.4cqw; margin-top: 2.25cqw; }
+#deck-host .kit-rate-grid, #deck-host .kit-evidence-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5cqw; margin-top: 2.7cqw;
+}
+#deck-host .kit-rate-art, #deck-host .kit-evidence-grid > article > img {
+  display: block; width: 100%; aspect-ratio: 3.7; overflow: hidden; object-fit: cover;
+}
+#deck-host .kit-rate-art img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 29%; }
+#deck-host .kit-rates .kit-edition-byline { margin-bottom: .8cqw; }
+#deck-host .kit-rate-copy { padding-top: 1.2cqw; }
+#deck-host .kit-rate-copy h3, #deck-host .kit-evidence-grid article h3 {
+  font: 550 clamp(22px,2.7cqw,38px)/1.17 "Review Pretendard", "Helvetica Neue", Arial, "Review Noto Sans JP", sans-serif;
+  letter-spacing: -.045em; color: inherit;
+}
+#deck-host .kit-rate-copy p { margin: .35cqw 0 1.1cqw; font-size: clamp(14px,1.4cqw,21px); }
+#deck-host .kit-rate-copy strong {
+  font-size: clamp(27px,3.1cqw,44px); line-height: 1; letter-spacing: -.028em; font-weight: 550; font-variant-numeric: lining-nums tabular-nums;
+}
+#deck-host .kit-rate-copy ul { margin-top: 1.2cqw; list-style: none; padding: 0; }
+#deck-host .kit-rate-copy li {
+  display: flex; gap: .6em; padding: .34em 0; border-top: 1px solid #c8c3b9;
+  font-size: clamp(13px,1.3cqw,18px);
+}
+#deck-host .kit-rate-copy li+li::before { content: "+"; color: #6a6156; }
+#deck-host .kit-rates footer { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+#deck-host .kit-rates footer a { flex-shrink: 0; }
+#deck-host .kit-evidence-grid > article > img { aspect-ratio: 2.8; object-position: 50% 26%; }
+#deck-host .kit-evidence-grid > article+article > img { object-position: center; }
+#deck-host .kit-evidence-grid .kit-edition-byline { margin-top: 1.15cqw; }
+#deck-host .kit-evidence-grid article h3 { margin-top: .4cqw; }
+#deck-host .kit-evidence-grid .kit-results { display: flex; gap: 3.6cqw; margin: 1.3cqw 0 .9cqw; }
+#deck-host .kit-results dt { font-size: clamp(12px,1.2cqw,16px); color: #555047; }
+#deck-host .kit-results dd { font-variant-numeric: lining-nums tabular-nums; font-size: clamp(27px,3.4cqw,46px); font-weight: 550; letter-spacing: -.028em; line-height: 1.12; }
+#deck-host .kit-evidence-source { color: #554f47; margin-bottom: .75cqw; font-size: clamp(12px,1.17cqw,16px); }
+#deck-host .kit-process { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 4.5cqw; }
+#deck-host .kit-process ol {
+  border-top: 1px solid #868075; list-style: decimal-leading-zero; list-style-position: outside;
+  margin: 2.2cqw 0 1.6cqw; padding-left: 2.65em; color: #776f62;
+}
+#deck-host .kit-process li { padding: 1.2cqw 0; border-bottom: 1px solid #c8c3b9; }
+#deck-host .kit-process li::marker { font-family: "Review Pretendard", "Helvetica Neue", Arial, sans-serif; font-size: clamp(14px,1.4cqw,20px); font-weight: 520; font-variant-numeric: lining-nums tabular-nums; }
+#deck-host .kit-process li h3 { font-size: clamp(17px,1.68cqw,24px); font-weight: 650; color: #211e1a; }
+#deck-host .kit-process li p { margin-top: .27em; color: #484239; font-size: clamp(13px,1.32cqw,19px); }
+#deck-host .kit-process-photo { min-height: 250px; position: relative; overflow: hidden; }
+#deck-host .kit-process-photo img { position: absolute; inset: 0; width:100%; height:100%; object-fit: cover; object-position: 53% 45%; }
+@media (max-width: 700px) {
+  #deck-host .kit-edition-insert { padding: 30px 6%; }
+  #deck-host .kit-rate-grid, #deck-host .kit-evidence-grid, #deck-host .kit-process { grid-template-columns: 1fr; gap: 28px; }
+  #deck-host .kit-rate-grid, #deck-host .kit-evidence-grid { margin-top: 20px; }
+  #deck-host .kit-rate-art, #deck-host .kit-evidence-grid > article > img {aspect-ratio: 2.5;}
+  #deck-host .kit-evidence-grid .kit-edition-byline,#deck-host .kit-rate-copy { margin-top: 12px; }
+  #deck-host .kit-evidence-grid .kit-results { margin: 12px 0 8px; gap: 22px; }
+  #deck-host .kit-evidence-source { margin: 0 0 8px; }
+  #deck-host .kit-rates footer { display: block; }
+  #deck-host .kit-edition-insert footer { margin-top: 23px; padding-top: 12px; }
+  #deck-host .kit-rates footer a { margin-top: 7px; }
+  #deck-host .kit-rate-copy ul { margin-top: 12px; }
+  #deck-host .kit-process ol { margin: 16px 0; }
+  #deck-host .kit-process li { padding: 12px 0; }
+  #deck-host .kit-process-photo { min-height: 0; aspect-ratio: 2.5; }
+  #deck-host .rv-cases .kit-edition-case .rv-metrics dd { font-size: 24px; }
+  #deck-host .kit-edition-case .rv-metrics::after { margin-top: 8px; font-size: 12px; }
+}
+
+#deck-host .rv-slide.rv-cases .kit-edition-case .rv-metrics dd {
+  font-family: "Review Pretendard", "Helvetica Neue", Arial, "Review Noto Sans JP", sans-serif;
+  font-weight: 550; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.028em;
+}
+#deck-host .kit-edition-insert:lang(ja) {
+  font-family: "Review Pretendard", "Hiragino Sans", "Review Noto Sans JP", sans-serif;
+}
