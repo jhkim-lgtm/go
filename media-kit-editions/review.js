@@ -1,7 +1,14 @@
 "use strict";
 (() => {
-  const editorURL = new URL("https://bk-macmini.tail738f1c.ts.net/kit-editions/");
-  const api = new URL(".netlify/functions/selection", editorURL).href;
+  const serviceOrigin="https://bk-macmini.tail738f1c.ts.net";
+  const editorURL = new URL("/kit-editions/",location.origin===serviceOrigin ? location.origin : serviceOrigin);
+  const sandbox = new URLSearchParams(location.search).get("sandbox")==="1";
+  function endpoint(name) {
+    const url=new URL(".netlify/functions/"+name,editorURL);
+    if (sandbox) url.searchParams.set("sandbox","1");
+    return url.href;
+  }
+  const selectionAPI = endpoint("selection");
   const storageKey = "1club-publication-owner";
   const root = document;
   const byId = id => root.getElementById(id);
@@ -24,7 +31,7 @@
   let revision = null;
   let saved = new Set();
   const edits = new Map();
-  const draftsKey = "1club-media-kit-work-in-progress-v1";
+  const draftsKey = "1club-media-kit-work-in-progress-v1" + (sandbox ? "-test" : "");
   const cards = new Map();
   const editors = new Map();
   const notes = new Map();
@@ -52,6 +59,27 @@
     } catch {}
   }
   restoreLocal();
+
+  function restorePreviousPage() {
+    if (location.origin!==editorURL.origin || !/^\/kit-editions\/(?:index\.html)?$/.test(location.pathname)) return;
+    const params=new URLSearchParams(location.hash.slice(1));
+    if (!params.has("resume")) return;
+    let anchor="";
+    try {
+      const incoming=JSON.parse(params.get("resume"));
+      const allowed=new Set(["restore-5","restore-6","restore-type","hero","case-fashion","case-wine","case-travel","case-tech","outcomes","rate2027","process",...Array.from({length:13},(_,i)=>"restore-"+(100+i))]);
+      for (const [id,value] of (Array.isArray(incoming.notes)?incoming.notes:[]).slice(0,24)) {
+        if (allowed.has(id) && typeof value==="string" && value.length<=5000) notes.set(id,value);
+      }
+      for (const [id,value] of (Array.isArray(incoming.edits)?incoming.edits:[]).slice(0,24)) {
+        if (allowed.has(id) && typeof value==="boolean") edits.set(id,value);
+      }
+      if (/^[a-z][a-z0-9-]{0,60}$/i.test(incoming.anchor||"")) anchor=incoming.anchor;
+      keepLocal();
+    } catch {}
+    history.replaceState(null,"",location.pathname+location.search+(anchor?"#"+anchor:""));
+  }
+  restorePreviousPage();
 
   const checks = new Map();
   let busy = false;
@@ -97,19 +125,52 @@
   }
 
   async function request(url, options = {}) {
+    const {timeoutMs=10000,...fetchOptions}=options;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      return await fetch(url, { ...options, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal });
+      return await fetch(url, { ...fetchOptions, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal });
     } finally { clearTimeout(timeout); }
   }
 
-  const reviewAPI = new URL(".netlify/functions/review", editorURL).href;
-  const editionAPI = new URL(".netlify/functions/edition", editorURL).href;
-  const docURL = "https://docs.google.com/document/d/1sYo7PWhnfGFUx9LCfGjxE4FmzQclbIeX6E-idT-549c/edit";
-  const handoffKey = "1club-media-kit-draft-handoff";
-  const handoffTTL = 30 * 60 * 1000;
-  let handoff = null;
+  const reviewAPI = endpoint("review");
+  const editionAPI = endpoint("edition");
+  const guestAPI = endpoint("draft");
+  const sessionAPI = endpoint("session");
+  const draftTokenKey = "1club-media-kit-draft-token-v1" + (sandbox ? "-test" : "");
+  const savedLocalKey = "1club-media-kit-saved-requests-v1" + (sandbox ? "-test" : "");
+  let guestToken = "";
+  let guestRevision = 0;
+  let guestDrafts = new Map();
+  let guestSelection = [];
+  let ownerDrafts = new Map();
+  const conflictsSeen = new Map();
+  let guestOnline = false;
+  let ownerOnline = false;
+  let attemptedDevice = false;
+  let challenge = "";
+  const offlineDrafts = new Map();
+
+  function initDraftStorage() {
+    try {
+      guestToken = localStorage.getItem(draftTokenKey) || sessionStorage.getItem(draftTokenKey) || "";
+    } catch {}
+    if (!/^[a-f0-9]{64}$/.test(guestToken)) {
+      guestToken = [...crypto.getRandomValues(new Uint8Array(32))].map(byte=>byte.toString(16).padStart(2,"0")).join("");
+      try { localStorage.setItem(draftTokenKey,guestToken); } catch {
+        try { sessionStorage.setItem(draftTokenKey,guestToken); } catch {}
+      }
+    }
+    try {
+      for (const [id,value] of JSON.parse(localStorage.getItem(savedLocalKey) || "[]")) {
+        if (typeof id === "string" && typeof value === "string") offlineDrafts.set(id,value);
+      }
+    } catch {}
+  }
+  function persistLocalDrafts() {
+    try { localStorage.setItem(savedLocalKey,JSON.stringify([...offlineDrafts])); return true; } catch { return false; }
+  }
+  initDraftStorage();
   let publicSelected = null;
   let publishedEdition = null;
   let jobOffline = false;
@@ -141,16 +202,42 @@
     if (pending && data.latestJob?.requestId === pending.requestId) acceptFinal(data.latestJob);
     revision = data.revision;
     saved = new Set(data.selected);
-    savedPrompts.clear();
-    for (const [id, value] of Object.entries(data.drafts)) {
-      if (editors.has(id) && typeof value === "string") savedPrompts.set(id, value);
-    }
+    ownerDrafts = checkedDrafts(data.drafts);
+    rebuildSaved();
+    ownerOnline = true;
     for (const [id, text] of notes) if (text.trim() === (savedPrompts.get(id) || "")) notes.delete(id);
     for (const [id, chosen] of edits) if (saved.has(id) === chosen) edits.delete(id);
     latestJob = data.latestJob || null;
     available = true;
     jobOffline = false;
     keepLocal();
+  }
+
+  function checkedDrafts(object) {
+    return new Map(Object.entries(object || {}).filter(([id,value])=>editors.has(id) && typeof value==="string"));
+  }
+  function rebuildSaved() {
+    savedPrompts.clear();
+    for (const state of [ownerDrafts,guestDrafts,offlineDrafts]) {
+      for (const [id,value] of state) {
+        if (value) savedPrompts.set(id,value); else savedPrompts.delete(id);
+      }
+    }
+  }
+  function receiveGuest(data) {
+    if (!validSelection(data) || !data.drafts || Array.isArray(data.drafts)) throw new Error("저장된 요청을 읽을 수 없습니다.");
+    guestRevision = data.revision;
+    guestDrafts = checkedDrafts(data.drafts);
+    guestSelection = data.selected;
+    guestOnline = true;
+    rebuildSaved();
+  }
+  function mergeGuestSelection() {
+    if (!guestRevision || !publicSelected) return;
+    const selected = new Set(guestSelection);
+    for (const item of items) {
+      if (!edits.has(item.id) && selected.has(item.id)!==publicSelected.has(item.id)) edits.set(item.id,selected.has(item.id));
+    }
   }
 
   function changedSelection(chosen) {
@@ -175,9 +262,7 @@
     const changed = changedSelection(draft) || prompts.size > 0 || latestJob?.status === "failed";
     const count = "이전 장표 사용 " + restorations + " · 제안 채택 " + proposals + " · 수정 요청 " + prompts.size;
     for (const node of root.querySelectorAll("[data-summary]")) node.textContent = count;
-    const hint = owner
-      ? "장표별 제출은 요청을 저장합니다. 최종제출에는 입력 중인 요청도 함께 들어갑니다."
-      : "장표를 비교하고 수정 요청을 작성하세요. 제출할 때 BK 편집 권한을 연결합니다.";
+    const hint = "장표 아래의 저장을 누르세요. 최종제출에는 작성 중인 수정 요청도 포함됩니다.";
     const summary = [info || (pending ? "접수 결과를 확인 중입니다. 최종제출을 다시 누르면 같은 접수를 확인합니다." : ""),
       jobDescription(), jobOffline ? "상태를 다시 확인하는 중입니다." : ""].filter(Boolean).join(" ");
     for (const node of root.querySelectorAll("[data-feedback]")) node.textContent = summary || hint;
@@ -189,7 +274,7 @@
         row.dataset.href = resultURL;
       }
     }
-    for (const button of finalButtons) button.disabled = busy || (owner ? !available || !pending && !changed : false);
+    for (const button of finalButtons) button.disabled = busy || (!pending && !changed);
     byId("reset").hidden = !edits.size;
     byId("reset").disabled = busy || Boolean(pending);
     for (const button of retryButtons) button.hidden = available && !jobOffline || busy;
@@ -205,26 +290,55 @@
         label.hidden = !hasLatest && !publicSelected || label.dataset.side !== savedSide;
         label.textContent = id === "rate2027" && publicSelected?.has(id) && Date.now() < rateEffective ? "2027년 예약" : "현재 공개본";
       }
-      const {field,button,message} = editors.get(id);
+      const {field,button,message,other,otherText} = editors.get(id);
+      const conflict = sharedConflict(id);
+      other.hidden = !conflict;
+      if (conflict) otherText.textContent = ownerDrafts.get(id);
       const value = notes.has(id) ? notes.get(id) : savedPrompts.get(id) || "";
       if (value !== field.value) field.value = value;
       const dirty = value.trim() !== (savedPrompts.get(id) || "");
       field.disabled = busy || Boolean(pending);
-      button.disabled = busy || Boolean(pending) || !dirty || Boolean(owner && !available);
-      button.textContent = !value.trim() && savedPrompts.has(id) ? "요청 삭제" : "제출";
-      const feedback = dirty ? "작성 중 · 최종제출에 포함" : savedPrompts.has(id) ? "요청 저장됨 · 최종제출 대기" : "";
+      button.disabled = busy || Boolean(pending) || !dirty;
+      button.textContent = !value.trim() && savedPrompts.has(id) ? "요청 삭제" : dirty ? "저장" : savedPrompts.has(id) ? "저장됨" : "저장";
+      const feedback = dirty ? "작성 중 · 최종제출에 포함" : offlineDrafts.has(id) ? "이 브라우저에 저장됨 · 서버 연결 후 최종제출" : savedPrompts.has(id) ? "요청 저장됨 · 최종제출 대기" : "";
       message.textContent = promptFeedback.get(id) || feedback;
     }
+  }
+
+  function sharedConflict(id) {
+    if (!owner || !ownerDrafts.has(id)) return false;
+    const shadow=offlineDrafts.has(id)?offlineDrafts.get(id):guestDrafts.get(id);
+    return shadow!==undefined && shadow!==ownerDrafts.get(id);
+  }
+  function newConflict() {
+    let first=null;
+    for (const item of items) {
+      if (!sharedConflict(item.id)) continue;
+      const signature=JSON.stringify([ownerDrafts.get(item.id),offlineDrafts.has(item.id)?offlineDrafts.get(item.id):guestDrafts.get(item.id)]);
+      if (conflictsSeen.get(item.id)===signature) continue;
+      conflictsSeen.set(item.id,signature);
+      if (!first) first=item.id;
+    }
+    if (!first) return false;
+    info="같은 장표에 BK 계정의 기존 요청이 있습니다. 두 내용을 확인한 뒤 최종제출하면 입력란의 요청이 반영됩니다.";
+    filter("");
+    const panel=editors.get(first).other;
+    panel.hidden=false;panel.open=true;
+    cards.get(first).scrollIntoView({block:"start"});
+    return true;
   }
 
   function clearMessageForEdit() {
     if (available) info = "";
   }
 
-  async function ownerRequest(options = {}) {
-    const response = await request(reviewAPI, {
+  function ownerRequest(options = {}) { return apiRequest(reviewAPI,owner,options); }
+  function guestRequest(options = {}) { return apiRequest(guestAPI,guestToken,options); }
+  function sessionRequest(data) { return apiRequest(sessionAPI,"",{method:"POST",body:JSON.stringify(data),timeoutMs:data.action==="device"?4000:data.action==="sendCode"?50000:12000}); }
+  async function apiRequest(url, credential, options = {}) {
+    const response = await request(url, {
       ...options,
-      headers: {Authorization: "Bearer " + owner, ...(options.body ? {"Content-Type":"application/json"} : {})}
+      headers: {...(credential ? {Authorization:"Bearer "+credential} : {}), ...(options.body ? {"Content-Type":"application/json"} : {})}
     });
     let data = {};
     try { data = await response.json(); } catch {}
@@ -257,22 +371,22 @@
       (data.id !== null && (typeof data.id !== "string" || !/^[a-zA-Z0-9_-]+$/.test(data.id)))) throw new Error("Invalid release record");
     const release = data.id && new URL(data.id + "/", releases);
     publicSelected = new Set(data.selected);
-    saved = new Set(publicSelected);
+    if (!owner) saved = new Set(publicSelected);
     displayEdition(release ? {...data, url:release.href} : null, id => new URL("preview/" + encodeURIComponent(id) + ".webp", release).href);
   }
 
   async function refreshPublic() {
     // The public release and its previews stay readable while the editor is offline.
-    if (!owner && location.origin === "https://jhkim-lgtm.github.io" && !new URLSearchParams(location.search).has("sandbox")) {
+    if (location.origin === "https://jhkim-lgtm.github.io" && !new URLSearchParams(location.search).has("sandbox")) {
       try { await readPublicMirror(); return; } catch {}
     }
     const [selection] = await Promise.allSettled([
-      request(api).then(async response => {
+      request(selectionAPI).then(async response => {
         if (!response.ok) throw new Error("Missing selection");
         const data = await response.json();
         if (!validSelection(data)) throw new Error("Invalid selection");
         publicSelected = new Set(data.selected);
-        if (!owner) { saved = new Set(publicSelected); revision = data.revision; }
+        if (!owner) saved = new Set(publicSelected);
       }),
       request(editionAPI).then(async response => {
         if (response.status === 404) { displayEdition(null); return; }
@@ -294,8 +408,9 @@
     if (error.status === 401 || error.status === 403) {
       owner = "";
       try { sessionStorage.removeItem(storageKey); } catch {}
-      available = false;
-      info = "편집 권한을 다시 연결해주세요. 이 창의 입력 내용은 보관했습니다.";
+      ownerOnline = false;
+      available = guestOnline;
+      info = "발행 권한을 다시 확인합니다. 이 페이지에 입력한 요청은 보관했습니다.";
     } else if (error.status === 409) {
       pending = null;
       available = false;
@@ -314,23 +429,28 @@
   async function refreshState() {
     if (busy) return;
     busy = true;
-    info = "저장된 선택과 수정 요청을 불러오고 있습니다.";
     status();
     try {
-      const tasks = [refreshPublic()];
-      if (owner) tasks.push(ownerRequest().then(receive));
-      const results = await Promise.allSettled(tasks);
-      const failure = results.find(result => result.status === "rejected");
-      if (failure) throw failure.reason;
-      available = true;
-      info = "";
-    } catch (error) {
-      await handleFailure(error);
+      const editorState = (async()=>{
+        if (!owner && !attemptedDevice) {
+          attemptedDevice=true;
+          try { rememberSession(await sessionRequest({action:"device"})); } catch { return; }
+        }
+        if (owner) receive(await ownerRequest());
+      })();
+      const results = await Promise.allSettled([refreshPublic(),guestRequest().then(receiveGuest),editorState]);
+      if (owner && results[2]?.status === "rejected") {
+        ownerOnline = false;
+        if ([401,403].includes(results[2].reason?.status)) clearOwner();
+      }
+      guestOnline = results[1].status === "fulfilled";
+      available = guestOnline || ownerOnline;
+      mergeGuestSelection();
+      info = available ? "" : "서버 연결을 확인할 수 없습니다. 수정 요청을 이 브라우저에 저장할 수 있습니다.";
     } finally {
       busy = false;
       status();
       schedulePoll();
-      showHandoff();
     }
   }
 
@@ -365,171 +485,157 @@
     }, running ? 7000 : 16000);
   }
 
-  async function savePrompt(id) {
-    if (!owner) { openAccess(); return; }
-    if (busy || !available || pending) return;
-    busy = true;
-    const prompt = (editors.get(id).field.value || "").trim();
-    promptFeedback.set(id, "저장 중…");
-    status();
-    try {
-      receive(await ownerRequest({method:"PUT", body:JSON.stringify({revision, id, prompt})}));
-      promptFeedback.set(id, prompt ? "요청 저장됨 · 최종제출 대기" : "요청을 지웠습니다.");
-      info = "";
-    } catch (error) {
-      promptFeedback.delete(id);
-      await handleFailure(error);
-      promptFeedback.set(id, info);
-    } finally {
-      busy = false;
-      status();
+  function clearOwner() {
+    owner="";
+    ownerOnline=false;
+    try { sessionStorage.removeItem(storageKey); } catch {}
+  }
+  function rememberSession(data) {
+    if (typeof data?.token !== "string" || !data.token || data.token.length>256) throw Error("발행 권한을 확인하지 못했습니다.");
+    owner=data.token;
+    try { sessionStorage.setItem(storageKey,owner); } catch {}
+  }
+  function storeOnDevice(id,prompt) {
+    offlineDrafts.set(id,prompt);
+    if (!persistLocalDrafts()) {
+      offlineDrafts.delete(id);
+      promptFeedback.set(id,"이 브라우저에서 저장할 수 없습니다. 연결을 확인하고 다시 저장하세요.");
+      return;
     }
+    notes.delete(id);
+    rebuildSaved(); keepLocal();
+    promptFeedback.set(id,"이 브라우저에 저장됨 · 서버 연결 후 최종제출");
+  }
+  async function savePrompt(id) {
+    if (busy || pending) return;
+    const prompt = editors.get(id).field.value.trim();
+    busy = true; promptFeedback.set(id,"저장 중…"); status();
+    try {
+      // A personal draft created before signing in stays in its original workspace
+      // until final acceptance. Other authenticated drafts sync across BK devices.
+      const useOwner = !!owner && !guestDrafts.has(id) && !offlineDrafts.has(id);
+      if (useOwner) {
+        if (!ownerOnline) receive(await ownerRequest());
+        receive(await ownerRequest({method:"PUT",body:JSON.stringify({revision,id,prompt})}));
+      } else {
+        if (!guestOnline) receiveGuest(await guestRequest());
+        receiveGuest(await guestRequest({method:"PUT",body:JSON.stringify({revision:guestRevision,id,prompt,selected:[...snapshot()].sort()})}));
+      }
+      // Keep a deletion override if this private request shadowed a shared BK note.
+      if (!prompt && !useOwner && ownerDrafts.has(id)) offlineDrafts.set(id,"");
+      else offlineDrafts.delete(id);
+      persistLocalDrafts();
+      notes.delete(id); rebuildSaved(); keepLocal();
+      promptFeedback.set(id,prompt?"저장됨 · 최종제출 대기":"요청을 지웠습니다.");
+      available = true; info = "";
+    } catch (error) {
+      if (error.status===409) {
+        if (owner && !guestDrafts.has(id) && !offlineDrafts.has(id)) { try { receive(await ownerRequest()); } catch {} }
+        else { try { receiveGuest(await guestRequest()); } catch {} }
+        promptFeedback.set(id,"다른 창에서 저장한 내용을 불러왔습니다. 다시 저장하면 이 입력을 반영합니다.");
+      } else if (error.status && error.status!==401 && error.status!==403 && error.status<500) {
+        promptFeedback.set(id,error.message);
+      } else {
+        if (error.status===401 || error.status===403) clearOwner();
+        storeOnDevice(id,prompt);
+      }
+    } finally { busy=false; status(); }
   }
 
   function acceptFinal(job) {
-    pending = null;
-    edits.clear();
-    notes.clear();
-    savedPrompts.clear();
-    promptFeedback.clear();
-    latestJob = job;
-    keepLocal();
+    const submittedGuestRev = pending?.guestRevision;
+    pending=null;
+    edits.clear();notes.clear();savedPrompts.clear();promptFeedback.clear();
+    ownerDrafts.clear(); guestDrafts.clear(); guestSelection=[];
+    offlineDrafts.clear();persistLocalDrafts();
+    latestJob=job;keepLocal();
+    if (Number.isInteger(submittedGuestRev) && submittedGuestRev>0) {
+      // A newer edit in a second tab wins the revision check.
+      guestRequest({method:"DELETE",body:JSON.stringify({revision:submittedGuestRev})}).then(receiveGuest).catch(()=>{});
+    }
+  }
+
+  async function finish() {
+    if (!pending && newConflict()) return;
+    const chosen=snapshot(), prompts=promptSnapshot();
+    if (!pending && !prompts.size && !changedSelection(chosen) && latestJob?.status!=="failed") return;
+    if (!pending) pending={requestId:crypto.randomUUID(),revision,selected:[...chosen].sort(),drafts:Object.fromEntries(prompts),guestRevision};
+    keepLocal(); info="수정 요청을 최종제출하고 있습니다."; status();
+    try {
+      const {guestRevision:personalRevision,...submission}=pending;
+      const result=await ownerRequest({method:"POST",body:JSON.stringify(submission)});
+      if (!result.job?.id) throw Error("접수번호를 확인하지 못했습니다.");
+      saved=new Set(submission.selected);
+      acceptFinal(result.job);
+      info="";
+      try { receive(await ownerRequest()); } catch { ownerOnline=false; info="접수했습니다. 다시 연결하면 제작 상태를 확인할 수 있습니다."; }
+    } catch(error) { await handleFailure(error,true); }
   }
 
   async function save() {
-    if (!owner) { openAccess(); return; }
-    if (busy || !available || revision === null) return;
-    const draft = snapshot();
-    const prompts = promptSnapshot();
-    if (!pending && !prompts.size && !changedSelection(draft) && latestJob?.status !== "failed") return;
-    if (!pending) pending = {requestId: crypto.randomUUID(), revision, selected: [...draft].sort(), drafts: Object.fromEntries(prompts)};
-    keepLocal();
-    busy = true;
-    info = "선택과 수정 요청을 제출하고 있습니다.";
-    status();
+    if (busy) return;
+    busy=true; info="최종제출을 준비하고 있습니다."; status();
     try {
-      const data = await ownerRequest({method:"POST", body:JSON.stringify(pending)});
-      if (!data.job?.id) throw new Error("Missing receipt");
-      saved = new Set(pending.selected);
-      acceptFinal(data.job);
-      info = "";
-      try { receive(await ownerRequest()); } catch { available = false; info = "접수를 확인했습니다. 다시 연결하면 진행 상태가 표시됩니다."; }
-    } catch (error) {
-      await handleFailure(error, true);
-    } finally {
-      busy = false;
-      status();
-      schedulePoll();
+      if (owner) {
+        if (!ownerOnline) receive(await ownerRequest());
+      } else {
+        try { rememberSession(await sessionRequest({action:"device"})); }
+        catch(error) {
+          if (error.status===401 || error.status===403) {
+            info=""; byId("editor-access").showModal(); return;
+          }
+          throw error;
+        }
+        if (!await showOwnerWorkspace()) return;
+      }
+      await finish();
+    } catch(error) { await handleFailure(error); }
+    finally { busy=false;status();schedulePoll(); }
+  }
+
+  async function showOwnerWorkspace() {
+    const visible=promptSnapshot(), chosen=snapshot(), previousChanges=new Map(edits);
+    const data=await ownerRequest();
+    const unseen=Object.entries(data.drafts || {}).some(([id,value])=>!visible.has(id) && !!value) ||
+      (data.selected || []).some(id=>!chosen.has(id) && !previousChanges.has(id));
+    receive(data);
+    if (unseen) {
+      info="BK 계정에 저장된 다른 요청도 불러왔습니다. 내용을 확인한 뒤 최종제출을 눌러주세요.";
+      return false;
     }
+    return true;
   }
 
-  function prepareHandoff() {
-    return {expires: Date.now() + handoffTTL, notes: [...notes], edits: [...edits]};
-  }
-
-  function readHandoff(raw) {
+  const authDialog=byId("editor-access"), authCode=byId("auth-code"), authEmail=byId("auth-email");
+  const codeButton=byId("request-code"), verifyButton=byId("verify-code");
+  authDialog.querySelector(".close").addEventListener("click",()=>authDialog.close());
+  codeButton.addEventListener("click",async()=>{
+    if (!authEmail.reportValidity()) return;
+    codeButton.disabled=true;
+    byId("access-help").textContent="인증 코드를 요청하고 있습니다.";
     try {
-      const data = JSON.parse(raw);
-      if (!Number.isFinite(data?.expires) || data.expires <= Date.now() || data.expires > Date.now() + handoffTTL + 60000) return null;
-      if (![data.notes, data.edits].every(entries => Array.isArray(entries) && entries.length <= 100)) return null;
-      if (!data.notes.every(pair => Array.isArray(pair) && typeof pair[0] === "string" && typeof pair[1] === "string" && pair[1].length <= 5000)) return null;
-      if (!data.edits.every(pair => Array.isArray(pair) && typeof pair[0] === "string" && typeof pair[1] === "boolean")) return null;
-      return data;
-    } catch { return null; }
-  }
-
-  function discardHandoff() {
-    handoff = null;
-    try { localStorage.removeItem(handoffKey); sessionStorage.removeItem(handoffKey); } catch {}
-    byId("handoff-panel").hidden = true;
-  }
-
-  function detectHandoff() {
-    if (location.origin !== editorURL.origin) return;
-    const incoming = new URLSearchParams(location.hash.slice(1));
-    if (incoming.has("handoff")) {
-      handoff = readHandoff(incoming.get("handoff"));
-      history.replaceState(null, "", location.pathname + location.search);
-      try { if (handoff) sessionStorage.setItem(handoffKey, JSON.stringify(handoff)); } catch {}
-    } else {
-      try {
-        handoff = readHandoff(sessionStorage.getItem(handoffKey)) || readHandoff(localStorage.getItem(handoffKey));
-        if (!handoff) discardHandoff();
-      } catch {}
-    }
-  }
-
-  function showHandoff() {
-    if (!loaded || !handoff) return;
-    if (handoff.expires <= Date.now()) { discardHandoff(); return; }
-    handoff.notes = handoff.notes.filter(([id]) => editors.has(id));
-    handoff.edits = handoff.edits.filter(([id]) => editors.has(id));
-    const first = handoff.notes.find(([,value]) => value.trim());
-    const example = first ? "\n" + items.find(item => item.id === first[0]).title + " · " + first[1].slice(0,100) : "";
-    byId("handoff-panel").hidden = false;
-    byId("handoff-summary").textContent = "옮겨 온 수정 요청 " + handoff.notes.length + "건 · 선택 변경 " + handoff.edits.length + "건. " +
-      (owner ? "이 창에 불러와 내용을 확인한 뒤 제출하세요." : "BK 전용 문서에서 편집 링크를 열면 이 기기에서 이어서 작성할 수 있습니다.") + example;
-    byId("import-draft").hidden = !owner;
-    byId("import-draft").disabled = busy || Boolean(pending) || !available;
-    byId("editor-doc").hidden = Boolean(owner);
-  }
-
-  function importHandoff() {
-    if (!owner || !available || busy || pending || !handoff || handoff.expires <= Date.now()) return;
-    for (const [id, value] of handoff.notes) notes.set(id, value);
-    for (const [id, value] of handoff.edits) edits.set(id, value);
-    discardHandoff();
-    info = "작성 내용을 불러왔습니다. 장표를 확인한 뒤 최종제출하세요.";
-    keepLocal();
-    status();
-  }
-
-  function openAccess() {
-    const returned = location.origin === editorURL.origin;
-    const hasWork = notes.size > 0 || edits.size > 0 || Boolean(handoff);
-    byId("continue-draft").hidden = !hasWork || returned;
-    byId("access-doc").hidden = hasWork && !returned;
-    byId("access-help").textContent = hasWork && !returned
-      ? "작성한 수정 요청과 선택을 전용 편집 페이지로 옮깁니다. 그곳에서 BK 편집 권한을 연결하고 내용을 확인한 뒤 제출하세요."
-      : hasWork ? "아래 문서에서 BK 편집 링크를 여세요. 이 기기에서 30분 동안 입력한 내용을 이어서 불러올 수 있습니다."
-      : "아래 문서에서 BK 편집 링크를 열어 수정 요청을 제출하세요.";
-    byId("editor-access").showModal();
-  }
-
-  function passToEditor() {
-    const transfer = prepareHandoff();
-    const url = new URL(editorURL);
-    url.hash = new URLSearchParams({handoff: JSON.stringify(transfer)}).toString();
-    location.assign(url);
-  }
-
-  function carryBetweenTabs(event) {
-    if (location.origin !== editorURL.origin) return;
-    const current = prepareHandoff();
-    current.notes = [...new Map([...(handoff?.notes || []), ...current.notes])];
-    current.edits = [...new Map([...(handoff?.edits || []), ...current.edits])];
-    if (!current.notes.length && !current.edits.length) return;
-    try { localStorage.setItem(handoffKey, JSON.stringify(current)); }
-    catch {
-      event.preventDefault();
-      const message = "이 브라우저의 기기 저장이 차단되어 입력을 옮길 수 없습니다. 수정 요청을 복사한 뒤 편집 링크를 열어주세요.";
-      byId("handoff-summary").textContent = message;
-      byId("access-help").textContent = message;
-      const a = event.currentTarget;
-      a.removeEventListener("click", carryBetweenTabs);
-    }
-  }
-
-  for (const id of ["editor-doc","access-doc"]) {
-    const anchor = byId(id);
-    anchor.href = docURL;
-    anchor.addEventListener("click", carryBetweenTabs);
-  }
-  byId("editor-access").querySelector(".close").addEventListener("click", () => byId("editor-access").close());
-  byId("continue-draft").addEventListener("click", passToEditor);
-  byId("import-draft").addEventListener("click", importHandoff);
-  byId("dismiss-draft").addEventListener("click", discardHandoff);
-  detectHandoff();
+      const data=await sessionRequest({action:"sendCode",email:authEmail.value.trim()});
+      if (!data.challenge) throw Error("인증 코드를 요청하지 못했습니다.");
+      challenge=data.challenge;
+      byId("access-help").textContent="BK 이메일로 받은 인증 코드를 입력하세요.";
+      byId("code-label").hidden=false;
+      verifyButton.hidden=false;codeButton.textContent="다시 받기";authCode.required=true; authCode.focus();
+    } catch(error) { byId("access-help").textContent=error.message || "인증 코드 요청에 실패했습니다."; }
+    finally { codeButton.disabled=false; }
+  });
+  byId("auth-form").addEventListener("submit",async event=>{
+    event.preventDefault();
+    if (!challenge) { codeButton.click();return; }
+    if (busy) return;
+    busy=true;codeButton.disabled=true;verifyButton.disabled=true;
+    try {
+      rememberSession(await sessionRequest({action:"verifyCode",challenge,code:authCode.value.trim()}));
+      const proceed=await showOwnerWorkspace();
+      authDialog.close();authCode.value="";
+      if (proceed) await finish();
+    } catch(error) { byId("access-help").textContent=error.message || "인증을 완료하지 못했습니다."; }
+    finally { busy=false;codeButton.disabled=false;verifyButton.disabled=false;status();schedulePoll(); }
+  });
 
   function sideLabel(item, side) {
     if (side === "before") return "이전 장표";
@@ -607,11 +713,16 @@
     message.id = "feedback-" + item.id;
     message.setAttribute("role", "status");
     field.setAttribute("aria-describedby", message.id);
-    const button = element("button", "card-submit", "제출");
+    const button = element("button", "card-submit", "저장");
     button.type = "submit";
     tools.append(message, button);
     form.append(label, field, tools);
-    editors.set(item.id, {field, button, message});
+    const other=element("details","shared-request");
+    other.hidden=true;
+    const otherText=element("p");
+    other.append(element("summary","","BK 계정에 저장된 기존 요청"),otherText);
+    form.append(other);
+    editors.set(item.id, {field, button, message, other, otherText});
     field.value = notes.get(item.id) || "";
     field.addEventListener("input", () => {
       const saved = savedPrompts.get(item.id) || "";

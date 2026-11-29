@@ -112,9 +112,10 @@ textarea:focus-visible{outline:3px solid #49723d;outline-offset:2px}
  .request-editor{padding-left:10px}.request-editor textarea{min-height:76px}
 }
 
-.handoff-panel{margin:-8px 0 20px;padding:14px;border:1px solid var(--rule)}
-.handoff-panel p,.access-actions p{font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
-.handoff-panel .actions,.access-actions{align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:8px}
-.handoff-panel .plain-button{background:none;border:0;text-decoration:underline;color:var(--secondary)}
-#editor-access{width:min(470px,94vw)}.access-actions{display:flex;padding:4px 17px 20px}
-.access-actions p{flex-basis:100%}
+#editor-access{width:min(440px,94vw)}.access-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:17px}
+.access-actions p,.access-actions label{flex-basis:100%;font-size:15px;line-height:1.55}
+.access-actions input{display:block;max-width:15rem;width:100%;padding:8px 10px;border:1px solid var(--rule);background:var(--white);border-radius:3px}
+
+.shared-request{margin-top:8px;color:var(--secondary);font-size:14px}
+.shared-request summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.shared-request p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}

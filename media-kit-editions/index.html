@@ -7,9 +7,10 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f4f2ed">
   <title>매체소개서 편집 검토 | 1%CLUB</title>
+  <script src="./entry.js?v=inline-1"></script>
   <link rel="icon" href="../media-kit/assets/favicon.ico">
-  <link rel="stylesheet" href="./review.css?v=submit-3">
-  <script src="./review.js?v=submit-3" defer></script>
+  <link rel="stylesheet" href="./review.css?v=inline-1">
+  <script src="./review.js?v=inline-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#review-main">본문 바로가기</a>
@@ -28,7 +29,7 @@
       <div><p class="folio" lang="en">Media Kit <i> / </i> Editorial Review</p>
         <h1 id="page-title">매체소개서 편집 검토</h1>
       </div>
-      <div class="intro-copy"><p>장표를 비교하고 고칠 내용을 적어주세요. 최종제출하면 선택과 수정 요청을 함께 반영한 새 버전을 만들고 #bk-agent에 결과를 보냅니다.</p>
+      <div class="intro-copy"><p>장표 아래에서 수정 요청을 저장하세요. 모두 작성한 뒤 최종제출하면 새 버전을 만들고 #bk-agent에 결과를 보냅니다.</p>
         <a class="text-link" href="../media-kit/" target="_blank" rel="noopener noreferrer">공개 매체소개서 열기 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -43,15 +44,6 @@
         <div class="actions">
           <button type="button" class="quiet" data-retry hidden>다시 연결</button>
           <button type="button" class="apply" data-final disabled>최종제출</button>
-        </div>
-      </section>
-      <section class="handoff-panel" id="handoff-panel" aria-label="작성 내용 이어서 편집" hidden>
-        <strong id="handoff-title">작성 내용 이어서 편집</strong>
-        <p id="handoff-summary"></p>
-        <div class="actions">
-          <button type="button" class="quiet" id="import-draft" hidden>작성 내용 불러오기</button>
-          <a class="text-link" id="editor-doc" target="_blank" rel="noopener noreferrer">BK 전용 편집 문서 열기 ↗</a>
-          <button type="button" class="plain-button" id="dismiss-draft">닫기</button>
         </div>
       </section>
       <div class="filters">
@@ -89,12 +81,18 @@
     </div>
   </footer>
   <dialog id="editor-access" aria-labelledby="editor-access-title">
-    <div class="lightbox-head"><strong id="editor-access-title">BK 편집 권한으로 제출</strong><button type="button" class="close">닫기</button></div>
-    <div class="access-actions">
-      <p id="access-help">입력한 내용을 편집 페이지로 옮긴 뒤 BK 전용 문서에서 편집 링크를 열어주세요.</p>
-      <button type="button" class="card-submit" id="continue-draft">작성 내용 이어서 열기</button>
-      <a class="text-link" id="access-doc" target="_blank" rel="noopener noreferrer">BK 전용 편집 문서 열기 ↗</a>
-    </div>
+    <div class="lightbox-head"><strong id="editor-access-title">BK 발행 권한 확인</strong><button type="button" class="close" aria-label="닫기">닫기</button></div>
+    <form id="auth-form" class="access-actions">
+      <p id="access-help" role="status">이 기기에서 처음 발행할 때 BK 계정을 확인합니다.</p>
+      <label id="email-label">BK 이메일
+        <input id="auth-email" type="email" autocomplete="email" required>
+      </label>
+      <label id="code-label" hidden>인증 코드
+        <input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{6,8}" placeholder="숫자 입력">
+      </label>
+      <button type="button" class="quiet" id="request-code">인증 코드 받기</button>
+      <button type="submit" class="card-submit" id="verify-code" hidden>확인하고 최종제출</button>
+    </form>
   </dialog>
   <dialog id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-head">
