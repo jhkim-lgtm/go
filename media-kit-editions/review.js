@@ -236,8 +236,37 @@
     return data;
   }
 
+  function displayEdition(data, imageURL) {
+    publishedEdition = data?.id ? data : null;
+    const previews = new Set(data?.previewIds || []);
+    for (const item of items) {
+      const next = previews.has(item.id) ? imageURL(item.id) : item.catalogAfter;
+      if (item.after === next) continue;
+      item.after = next;
+      cards.get(item.id).querySelector(".preview-cell.after img").src = next;
+      if (openItem?.id === item.id && openSide === "after") setLightbox("after");
+    }
+  }
+
+  async function readPublicMirror() {
+    const releases = new URL("./releases/", location.href);
+    const response = await request(new URL("current.json", releases));
+    if (!response.ok) throw new Error("No public release record");
+    const data = await response.json();
+    if (!Array.isArray(data.selected) || !Array.isArray(data.previewIds) ||
+      (data.id !== null && (typeof data.id !== "string" || !/^[a-zA-Z0-9_-]+$/.test(data.id)))) throw new Error("Invalid release record");
+    const release = data.id && new URL(data.id + "/", releases);
+    publicSelected = new Set(data.selected);
+    saved = new Set(publicSelected);
+    displayEdition(release ? {...data, url:release.href} : null, id => new URL("preview/" + encodeURIComponent(id) + ".webp", release).href);
+  }
+
   async function refreshPublic() {
-    const [selection, edition] = await Promise.allSettled([
+    // The public release and its previews stay readable while the editor is offline.
+    if (!owner && location.origin === "https://jhkim-lgtm.github.io" && !new URLSearchParams(location.search).has("sandbox")) {
+      try { await readPublicMirror(); return; } catch {}
+    }
+    const [selection] = await Promise.allSettled([
       request(api).then(async response => {
         if (!response.ok) throw new Error("Missing selection");
         const data = await response.json();
@@ -246,21 +275,16 @@
         if (!owner) { saved = new Set(publicSelected); revision = data.revision; }
       }),
       request(editionAPI).then(async response => {
-        if (response.status === 404) return;
+        if (response.status === 404) { displayEdition(null); return; }
         if (!response.ok) throw new Error("No edition");
         const data = await response.json();
         if (typeof data.id !== "string" || !Array.isArray(data.previewIds)) return;
-        publishedEdition = data;
-        for (const id of data.previewIds) {
-          const item = items.find(row => row.id === id);
-          if (!item) continue;
+        displayEdition(data, id => {
           const url = new URL(editionAPI);
           url.searchParams.set("id", data.id);
           url.searchParams.set("preview", id);
-          item.after = url.href;
-          cards.get(id).querySelector(".preview-cell.after img").src = item.after;
-          if (openItem?.id === id && openSide === "after") setLightbox("after");
-        }
+          return url.href;
+        });
       })
     ]);
     if (!owner && selection.status === "rejected") throw selection.reason;
@@ -696,6 +720,7 @@
       seen.add(item.id);
     }
     items = data.items;
+    for (const item of items) item.catalogAfter = item.after;
     for (const map of [notes, edits]) for (const id of map.keys()) if (!seen.has(id)) map.delete(id);
     for (const item of items) byId(item.group === "applied" ? "applied-cards" : "option-cards").append(makeCard(item));
     for (const id of ["applied-cards", "option-cards"]) byId(id).append(element("p", "empty", "이 분야에 해당하는 장표가 없습니다."));
