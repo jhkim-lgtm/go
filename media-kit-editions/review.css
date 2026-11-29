@@ -6,9 +6,9 @@ body{margin:0;padding-bottom:7rem}body:has(dialog[open]){overflow:hidden}
 button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #49723d;outline-offset:3px}
 .shell{width:min(100% - 8vw,1440px);margin-inline:auto}
 .skip{position:absolute;inset:.5rem auto auto .5rem;transform:translateY(-180%);z-index:10;padding:.6rem;background:white}.skip:focus{transform:none}
-.publication-head{border-bottom:1px solid var(--ink)}
+.publication-head{border-bottom:1px solid var(--ink);background:#191b19;color:var(--white)}
 .mast{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.wordmark{display:inline-flex;align-items:center;line-height:1;text-decoration:none}.wordmark img{display:block;width:108px;height:auto;filter:brightness(0)}
+.wordmark{display:inline-flex;align-items:center;line-height:1;text-decoration:none}.wordmark img{display:block;width:108px;height:auto}
 .mast nav{display:flex;gap:clamp(15px,3vw,45px)}.mast nav a{font-size:14px;font-weight:580;text-decoration:none}.mast nav a:hover,.text-link:hover{text-decoration:underline}
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,.7fr);align-items:end;gap:6%;padding:clamp(40px,6.8vw,115px) 0 clamp(28px,4.3vw,75px)}
 .folio{margin:0 0 13px;font:500 20px/1.12 Didot,"Bodoni 72","Bodoni MT","Times New Roman",serif;letter-spacing:-.025em;color:var(--secondary)}
