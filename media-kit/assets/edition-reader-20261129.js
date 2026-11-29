@@ -1,88 +1,84 @@
+// Read the latest approved edits while preserving other updates to the public kit.
 (() => {
   'use strict';
-  const service = 'https://onepercentclub-kit-editions.netlify.app/.netlify/functions/selection';
-  const editions = new URL('../../media-kit-editions/variants/', document.currentScript.src);
-  const revisionStyles = new URL('style.css', editions).href;
-  const root = document.getElementById('site');
-  const cache = new Map();
-  const changes = new Map();
-  const starts = Date.parse('2027-01-01T00:00:00+09:00');
-  let chosen = [];
-  let requestNumber = 0;
-  let drawNumber = 0;
-  let sheet;
-  let activationTimer;
-
-  async function render() {
-    const draw = ++drawNumber;
-    const doc = root.querySelector('#deck-host');
+  const endpoint = 'https://onepercentclub-kit-editions.netlify.app/.netlify/functions/edition';
+  const site = document.getElementById('site');
+  if (!site) return;
+  const applied = new WeakSet();
+  let request = 0;
+  function patch(main, node) {
+    const mode = node.dataset.publicationMode;
+    const copy = document.importNode(node, true);
+    if (mode === 'typography') {
+      const style = main.querySelector('#kit-typography');
+      if (style) style.replaceWith(copy);
+      else main.append(copy);
+      return;
+    }
+    const page = node.dataset.publicationPage || node.dataset.page;
+    const figure = main.querySelector('#slide-' + Number(page));
+    if (!figure) return;
+    if (mode === 'replaceFigure') figure.replaceWith(copy);
+    if (mode === 'after') {
+      if (node.dataset.publicationCard === 'rate2027') {
+        const showRates = () => {
+          const wait = Date.parse('2027-01-01T00:00:00+09:00') - Date.now();
+          copy.hidden = wait > 0;
+          if (wait > 0) window.setTimeout(showRates, Math.min(wait + 50, 2147483647));
+        };
+        showRates();
+      }
+      figure.after(copy);
+    }
+    if (mode === 'replaceCard') {
+      const match = '/' + node.dataset.publicationMatch + '/';
+      const previous = [...figure.querySelectorAll('.rv-case')].find(card =>
+        [...card.querySelectorAll('a[href]')].some(link => link.href.includes(match)));
+      previous?.replaceWith(copy);
+    }
+  }
+  async function read() {
+    const main = site.querySelector('main');
+    if (!main || applied.has(main)) return;
+    const token = ++request;
     const lang = document.documentElement.lang;
-    if (!doc || !['en','ko','ja'].includes(lang)) return;
-    const typeSheet = root.querySelector('#kit-typography');
-    if (typeSheet?.sheet) typeSheet.sheet.disabled = chosen.includes('restore-type');
-    clearTimeout(activationTimer);
-    if (chosen.includes('rate2027') && Date.now() < starts) {
-      activationTimer = setTimeout(render,Math.min(starts-Date.now()+50,2147483647));
-    }
-    const active = chosen.filter(key => key !== 'rate2027' || Date.now() >= starts);
-    for (const [key, entry] of changes) {
-      if (entry.node.isConnected && active.includes(key)) continue;
-      if (entry.node.isConnected) {
-        if (entry.previous) entry.node.replaceWith(entry.previous);
-        else entry.node.remove();
-      }
-      changes.delete(key);
-    }
-    if (!active.length) return;
     try {
-      if (!cache.has(lang)) {
-        cache.set(lang, Promise.all([lang+'.json',lang+'-restore.json',lang+'-extra.json'].map(file => fetch(new URL(file, editions)).then(res => {
-          if (!res.ok) throw Error('unavailable');
-          return res.json();
-        }))).then(groups=>groups.flat()).catch(err=>{cache.delete(lang);throw err}));
+      const response = await fetch(endpoint + '?lang=' + encodeURIComponent(lang), {
+        cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(15000)
+      });
+      if (!response.ok) return;
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (doc.documentElement.lang !== lang || token !== request || site.querySelector('main') !== main) return;
+      const active = [...doc.querySelectorAll('main [data-publication-card]')];
+      if (!active.length) { applied.add(main); return; }
+      for (const original of doc.querySelectorAll('head link[rel=stylesheet]')) {
+        const href = new URL(original.getAttribute('href'), doc.querySelector('base').href).href;
+        if (![...document.querySelectorAll('head link[rel=stylesheet]')].some(node => node.href === href)) {
+          const sheet = document.createElement('link');
+          sheet.rel = 'stylesheet'; sheet.href = href; document.head.append(sheet);
+        }
       }
-      const variants = await cache.get(lang);
-      if (draw !== drawNumber || doc !== root.querySelector('#deck-host')) return;
-      if (!sheet) {
-        sheet = document.createElement('link');
-        sheet.rel = 'stylesheet'; sheet.href = revisionStyles; document.head.append(sheet);
-        const features = sheet.cloneNode(); features.href = new URL("features.css",editions).href; document.head.append(features);
-      }
-      for (const v of variants) {
-        if (!active.includes(v.key) || changes.has(v.key)) continue;
-        const figure = doc.querySelector('#slide-'+Number(v.page));
-        if (!figure) continue;
-        const template = document.createElement('template');
-        template.innerHTML = v.html;
-        const node = template.content.firstElementChild;
-        if (!node) continue;
-        let previous;
-        if (v.mode === 'replaceCard') {
-          previous = [...figure.querySelectorAll('.rv-case')].find(c=>[...c.querySelectorAll('a[href]')].some(a=>a.href.includes('/'+v.match+'/')));
-          if (!previous) continue;
-          previous.replaceWith(node);
-        } else if (v.mode === 'replaceFigure') {
-          previous = figure; figure.replaceWith(node);
-        } else if (v.mode === 'after') figure.after(node);
-        else continue;
-        node.dataset.approvedOption = v.key;
-        changes.set(v.key,{node,previous});
-      }
-    } catch { /* The published edition remains readable if optional content is unavailable. */ }
+      // Start from the current static edition, before video controls and their
+      // event listeners are mounted. It can contain unrelated newer slides.
+      const baseline = await fetch(location.pathname, {cache:'no-cache', signal:AbortSignal.timeout(12000)});
+      if (!baseline.ok) return;
+      const original = new DOMParser().parseFromString(await baseline.text(), 'text/html');
+      if (original.documentElement.lang !== lang || token !== request || site.querySelector('main') !== main) return;
+      const next = document.importNode(original.querySelector('main'), true);
+      const position = window.KitReader?.getPosition();
+      const start = window.scrollY < 4;
+      for (const node of active) patch(next, node);
+      applied.add(next);
+      main.replaceWith(next);
+      await window.KitReader?.mount(lang);
+      if (site.querySelector('main') !== next) return;
+      const target = location.hash.slice(1);
+      if (target && (start || target === 'slide-' + position?.page)) document.getElementById(target)?.scrollIntoView();
+      else if (!start && position) window.KitReader?.goTo(position.page, position.fraction);
+      window.dispatchEvent(new Event('kit-publication-mounted'));
+    } catch { /* The static edition remains available during a connection failure. */ }
   }
-  async function refresh() {
-    const request = ++requestNumber;
-    try {
-      const result = await fetch(service,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
-      if (!result.ok) return;
-      const data = await result.json();
-      if (request !== requestNumber || !Array.isArray(data.selected)) return;
-      chosen = data.selected;
-      await render();
-    } catch { /* Keep the last confirmed edition in an already-open reader. */ }
-  }
-  if (!root) return;
-  new MutationObserver(render).observe(root,{childList:true});
-  window.addEventListener('pageshow',refresh);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  new MutationObserver(read).observe(site, {childList:true});
+  window.addEventListener('pageshow', read);
+  read();
 })();
