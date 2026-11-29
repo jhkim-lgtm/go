@@ -1,7 +1,7 @@
 // Read the latest approved edits while preserving other updates to the public kit.
 (() => {
   'use strict';
-  const endpoint = 'https://onepercentclub-kit-editions.netlify.app/.netlify/functions/edition';
+  const editions = new URL('../../media-kit-editions/releases/', document.currentScript.src);
   const site = document.getElementById('site');
   if (!site) return;
   const applied = new WeakSet();
@@ -24,6 +24,8 @@
         const showRates = () => {
           const wait = Date.parse('2027-01-01T00:00:00+09:00') - Date.now();
           copy.hidden = wait > 0;
+          if (wait > 0) copy.style.setProperty('display','none','important');
+          else copy.style.removeProperty('display');
           if (wait > 0) window.setTimeout(showRates, Math.min(wait + 50, 2147483647));
         };
         showRates();
@@ -43,7 +45,12 @@
     const token = ++request;
     const lang = document.documentElement.lang;
     try {
-      const response = await fetch(endpoint + '?lang=' + encodeURIComponent(lang), {
+      const pointer = await fetch(new URL('current.json',editions), {cache:'no-cache',signal:AbortSignal.timeout(8000)});
+      if (!pointer.ok) return;
+      const {id} = await pointer.json();
+      if (!/^mk-\d{8}-[0-9a-f]{16}$/.test(id)) return;
+      const snapshot = new URL(id+'/'+(lang==='ko'?'':lang+'/'),editions);
+      const response = await fetch(snapshot, {
         cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(15000)
       });
       if (!response.ok) return;
@@ -70,6 +77,7 @@
       for (const node of active) patch(next, node);
       applied.add(next);
       main.replaceWith(next);
+      document.documentElement.setAttribute('lang',lang);
       await window.KitReader?.mount(lang);
       if (site.querySelector('main') !== next) return;
       const target = location.hash.slice(1);

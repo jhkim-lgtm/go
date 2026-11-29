@@ -1,6 +1,7 @@
 "use strict";
 (() => {
-  const api = "https://onepercentclub-kit-editions.netlify.app/.netlify/functions/selection";
+  const editorURL = new URL("https://bk-macmini.tail738f1c.ts.net/kit-editions/");
+  const api = new URL(".netlify/functions/selection", editorURL).href;
   const storageKey = "1club-publication-owner";
   const root = document;
   const byId = id => root.getElementById(id);
@@ -103,9 +104,8 @@
     } finally { clearTimeout(timeout); }
   }
 
-  const serviceOrigin = new URL(api).origin;
-  const reviewAPI = new URL("/.netlify/functions/review", serviceOrigin).href;
-  const editionAPI = new URL("/.netlify/functions/edition", serviceOrigin).href;
+  const reviewAPI = new URL(".netlify/functions/review", editorURL).href;
+  const editionAPI = new URL(".netlify/functions/edition", editorURL).href;
   const docURL = "https://docs.google.com/document/d/1sYo7PWhnfGFUx9LCfGjxE4FmzQclbIeX6E-idT-549c/edit";
   const handoffKey = "1club-media-kit-draft-handoff";
   const handoffTTL = 30 * 60 * 1000;
@@ -421,7 +421,7 @@
   }
 
   function detectHandoff() {
-    if (location.origin !== serviceOrigin) return;
+    if (location.origin !== editorURL.origin) return;
     const incoming = new URLSearchParams(location.hash.slice(1));
     if (incoming.has("handoff")) {
       handoff = readHandoff(incoming.get("handoff"));
@@ -461,7 +461,7 @@
   }
 
   function openAccess() {
-    const returned = location.origin === serviceOrigin;
+    const returned = location.origin === editorURL.origin;
     const hasWork = notes.size > 0 || edits.size > 0 || Boolean(handoff);
     byId("continue-draft").hidden = !hasWork || returned;
     byId("access-doc").hidden = hasWork && !returned;
@@ -474,13 +474,13 @@
 
   function passToEditor() {
     const transfer = prepareHandoff();
-    const url = new URL("/", serviceOrigin);
+    const url = new URL(editorURL);
     url.hash = new URLSearchParams({handoff: JSON.stringify(transfer)}).toString();
     location.assign(url);
   }
 
   function carryBetweenTabs(event) {
-    if (location.origin !== serviceOrigin) return;
+    if (location.origin !== editorURL.origin) return;
     const current = prepareHandoff();
     current.notes = [...new Map([...(handoff?.notes || []), ...current.notes])];
     current.edits = [...new Map([...(handoff?.edits || []), ...current.edits])];
