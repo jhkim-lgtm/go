@@ -56,8 +56,8 @@
       if (!response.ok) return;
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       if (doc.documentElement.lang !== lang || token !== request || site.querySelector('main') !== main) return;
-      const active = [...doc.querySelectorAll('main [data-publication-card]')];
-      if (!active.length) { applied.add(main); return; }
+      const active = doc.querySelectorAll('main [data-publication-card], main [data-publication-supplement]');
+      const styles = doc.querySelectorAll('head style[data-publication-style]');
       for (const original of doc.querySelectorAll('head link[rel=stylesheet]')) {
         const href = new URL(original.getAttribute('href'), doc.querySelector('base').href).href;
         if (![...document.querySelectorAll('head link[rel=stylesheet]')].some(node => node.href === href)) {
@@ -75,6 +75,16 @@
       const position = window.KitReader?.getPosition();
       const start = window.scrollY < 4;
       for (const node of active) patch(next, node);
+      // Only replace sheets imported by this reader. Different languages or
+      // later editions can remove an earlier publication-specific style.
+      document.head.querySelectorAll('style[data-edition-reader-style]').forEach(style => style.remove());
+      for (const source of styles) {
+        const style = document.createElement('style');
+        style.dataset.editionReaderStyle = source.dataset.publicationStyle;
+        style.dataset.publicationStyle = source.dataset.publicationStyle;
+        style.textContent = source.textContent;
+        document.head.append(style);
+      }
       applied.add(next);
       main.replaceWith(next);
       document.documentElement.setAttribute('lang',lang);
