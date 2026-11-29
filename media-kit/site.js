@@ -80,6 +80,16 @@
     }
     return position;
   }
+  function languagePosition() {
+    // Late images can shift the viewport after a deliberate jump. Retain its
+    // stable destination until the reader scrolls or leaves the visible slide.
+    if (lastSlide && pageAnchor() === 'slide-' + lastSlide.page) {
+      const box = document.getElementById('slide-' + lastSlide.page)?.getBoundingClientRect();
+      if (box && box.top < innerHeight && box.bottom > 0) return lastSlide;
+    }
+    const atPress = readingPosition();
+    return atPress?.section ? atPress : observedPosition || atPress;
+  }
   async function getEdition(url) {
     if (typeof window.loadReviewHtml === 'function') return window.loadReviewHtml(url);
     const response = await fetch(url.href, { credentials: 'same-origin', cache: 'reload' });
@@ -91,7 +101,7 @@
     const token = ++requestId;
     const previous = document.documentElement.lang;
     if (!languages.includes(language) || previous === language) return;
-    const position = languagePress?.anchor === anchor ? languagePress.position : readingPosition();
+    const position = languagePress?.anchor === anchor ? languagePress.position : languagePosition();
     languagePress = null;
     const url = new URL(anchor.getAttribute('href'), base.href);
     try {
@@ -169,8 +179,7 @@
   window.addEventListener('pointerdown', event => {
     const anchor = event.target.closest?.('[data-language]');
     // Sticky controls can change the browser's scroll offset before focus/click is delivered.
-    const atPress = anchor ? readingPosition() : null;
-    languagePress = anchor ? {anchor, position: atPress?.section ? atPress : observedPosition || atPress} : null;
+    languagePress = anchor ? {anchor, position: languagePosition()} : null;
     if (event.clientX >= document.documentElement.clientWidth || event.button === 1) resumeReading();
   }, { passive: true });
   site.addEventListener('keydown', event => {
