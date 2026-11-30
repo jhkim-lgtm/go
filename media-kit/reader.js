@@ -3,9 +3,9 @@
 
   const baseURL = new URL('./', document.currentScript.src);
   const words = {
-    ko: { silent:'원본 음원 없음', embed:'Instagram 게시물 미리보기', originalPlay:'Instagram에서 재생', close:'닫기', full:'전체화면', exitFull:'전체화면 종료', mute:'소리 끄기', unmute:'소리 켜기', youtube:'YouTube 원본 영상 열기', post:'Instagram 원문 열기', play: '영상 재생', pause: '일시정지', resume: '이어서 재생', replay: '다시 재생', retry: '다시 시도', link: '링크 열기', newTab: '새 탭', failed: '영상 재생 오류', direct: '영상 링크 열기', seek: '재생 위치 조절', time: (now, total) => '전체 ' + total + ' 중 ' + now },
-    ja: { silent:'音声なし', embed:'Instagramの投稿をプレビュー', originalPlay:'Instagramで再生', close:'閉じる', full:'全画面表示', exitFull:'全画面を終了', mute:'消音', unmute:'音声をオン', youtube:'YouTubeの元動画を開く', post:'Instagramの投稿を開く', play: '動画を再生', pause: '一時停止', resume: '続きを再生', replay: '最初から再生', retry: '再試行', link: 'リンクを開く', newTab: '新しいタブ', failed: '再生エラー', direct: '動画リンクを開く', seek: '再生位置を変更', time: (now, total) => '全' + total + 'のうち' + now },
-    en: { silent:'No original audio', embed:'Preview Instagram post', originalPlay:'Play on Instagram', close:'Close', full:'Full screen', exitFull:'Exit full screen', mute:'Mute video', unmute:'Unmute video', youtube:'Open original on YouTube', post:'Open Instagram post', play: 'Play video', pause: 'Pause video', resume: 'Resume video', replay: 'Replay video', retry: 'Retry video', link: 'Open link', newTab: 'new tab', failed: 'Video error', direct: 'Open video link', seek: 'Seek video', time: (now, total) => now + ' of ' + total }
+    ko: { hearOriginal:'Instagram 원음 듣기', onSiteAudio:'현장 음성 · 12초', silent:'원본 음원 없음', embed:'Instagram 게시물 미리보기', originalPlay:'Instagram에서 재생', close:'닫기', full:'전체화면', exitFull:'전체화면 종료', mute:'소리 끄기', unmute:'소리 켜기', youtube:'YouTube 원본 영상 열기', post:'Instagram 원문 열기', play: '영상 재생', pause: '일시정지', resume: '이어서 재생', replay: '다시 재생', retry: '다시 시도', link: '링크 열기', newTab: '새 탭', failed: '영상 재생 오류', direct: '영상 링크 열기', seek: '재생 위치 조절', time: (now, total) => '전체 ' + total + ' 중 ' + now },
+    ja: { hearOriginal:'Instagramで原音を聴く', onSiteAudio:'現地音声・12秒', silent:'音声なし', embed:'Instagramの投稿をプレビュー', originalPlay:'Instagramで再生', close:'閉じる', full:'全画面表示', exitFull:'全画面を終了', mute:'消音', unmute:'音声をオン', youtube:'YouTubeの元動画を開く', post:'Instagramの投稿を開く', play: '動画を再生', pause: '一時停止', resume: '続きを再生', replay: '最初から再生', retry: '再試行', link: 'リンクを開く', newTab: '新しいタブ', failed: '再生エラー', direct: '動画リンクを開く', seek: '再生位置を変更', time: (now, total) => '全' + total + 'のうち' + now },
+    en: { hearOriginal:'Hear on Instagram', onSiteAudio:'On-site audio · 12 sec', silent:'No original audio', embed:'Preview Instagram post', originalPlay:'Play on Instagram', close:'Close', full:'Full screen', exitFull:'Exit full screen', mute:'Mute video', unmute:'Unmute video', youtube:'Open original on YouTube', post:'Open Instagram post', play: 'Play video', pause: 'Pause video', resume: 'Resume video', replay: 'Replay video', retry: 'Retry video', link: 'Open link', newTab: 'new tab', failed: 'Video error', direct: 'Open video link', seek: 'Seek video', time: (now, total) => now + ' of ' + total }
   };
   function langKey(value) {
     const key = String(value || '').toLowerCase().split('-')[0];
@@ -46,7 +46,7 @@
 
   function catalog() {
     if (!catalogPromise) {
-      catalogPromise = fetch(new URL('data/pages.json?v=20261125-review', baseURL)).then(response => {
+      catalogPromise = fetch(new URL('data/pages.json?v=20261130-frames', baseURL)).then(response => {
         if (!response.ok) throw new Error('Could not load page links');
         return response.json();
       }).catch(error => { catalogPromise = null; throw error; });
@@ -258,23 +258,6 @@
     media.setAttribute('aria-hidden','true');
     media.tabIndex = -1;
     media.preload = 'metadata';
-    if (!movie.poster) {
-      const image = movie.frame.closest('figure')?.querySelector('.flow-image');
-      if (image?.naturalWidth) {
-        const style = movie.frame.style;
-        const x = parseFloat(style.left) / 100 * image.naturalWidth, y = parseFloat(style.top) / 100 * image.naturalHeight;
-        const w = parseFloat(style.width) / 100 * image.naturalWidth, h = parseFloat(style.height) / 100 * image.naturalHeight;
-        if (w > 0 && h > 0) {
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 800 / Math.max(w,h));
-          canvas.width = Math.max(1,Math.round(w*scale)); canvas.height = Math.max(1,Math.round(h*scale));
-          try {
-            canvas.getContext('2d').drawImage(image,x,y,w,h,0,0,canvas.width,canvas.height);
-            movie.poster = canvas.toDataURL('image/jpeg', .88);
-          } catch { /* The media still works if this poster cannot be sampled. */ }
-        }
-      }
-    }
     if (movie.poster) media.poster = movie.poster;
     const current = () => movie.media === media;
     const resumeAt = offsets.get(movie.url) || 0;
@@ -330,7 +313,7 @@
   }
   document.addEventListener('visibilitychange', () => {if (document.hidden) { pauseMovie(); instagramDialog?.close(); }});
   window.addEventListener('pagehide', () => {instagramDialog?.close(); if (enlarged) exitFull(enlarged,false); pauseMovie();});
-  function player(frame, url, copy, name, poster = '', post = null, silentOriginal = false) {
+  function player(frame, url, copy, name, poster = '', post = null, silentOriginal = false, originalAudioOnPost = false) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'flow-target inline-video-target';
@@ -363,6 +346,13 @@
     status.setAttribute('role','status');
     frame.classList.add('inline-player-frame');
     frame.append(button, sound, full, source, seek, status);
+    if (originalAudioOnPost && post) {
+      sound.remove();
+      source.classList.add('inline-original-audio');
+      source.title = copy.hearOriginal + ' · ' + name;
+      source.setAttribute('aria-label', source.title);
+      source.textContent = copy.hearOriginal + ' ↗';
+    }
     if (silentOriginal) frame.dataset.silentOriginal = 'true';
     const movie = {frame,button,media:null,muted:silentOriginal,silentOriginal,url:url.href,name,poster,copy,sound,full,source,seek,status,fallback:null};
     movies.set(frame,movie);
@@ -469,6 +459,17 @@
     }
     for (const link of host.querySelectorAll('a.rv-case-link[data-video]')) {
       if (link.closest('.inline-player-frame')) continue;
+      // Previously published snapshots used silent cuts of these two interviews.
+      const napaCuts = {
+        './assets/napa-tour-preview.mp4': './assets/napa-tour-audio.mp4',
+        './assets/napa-insignia-preview.mp4': './assets/napa-insignia-audio.mp4'
+      };
+      if (Object.hasOwn(napaCuts, link.dataset.video)) {
+        link.dataset.video = napaCuts[link.dataset.video];
+        link.removeAttribute('data-silent-original');
+        const note = link.closest('.napa-card')?.querySelector('.napa-preview-note');
+        if (note) note.textContent = copy.onSiteAudio;
+      }
       const post = safeURL(link.href,'link'), url = safeURL(link.dataset.video,'video',document.baseURI);
       if (!post || !url) continue;
       const frame = document.createElement('div');
@@ -495,7 +496,8 @@
     if (video) {
       const post = item.postURL ? safeURL(item.postURL,'link') : null;
       const silentOriginal = /\/(6f40c6a4-e4a5-4198-b22c-0c3cbc19b260|e256e43b-1d82-4539-bd41-6100cc0cbeb3)\.mp4$/.test(url.pathname);
-      el = player(document.createElement('div'),url,copy,item.label || '','',post,silentOriginal);
+      const poster = safeURL(item.poster, 'image');
+      el = player(document.createElement('div'),url,copy,item.label || '',poster?.href || '',post,silentOriginal,item.originalAudioOnPost);
       el.classList.add('inline-hotspot');
     } else {
       el = document.createElement('a');

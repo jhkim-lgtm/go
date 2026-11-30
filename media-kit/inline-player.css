@@ -342,3 +342,15 @@
   border: 0;
   background: #fff;
 }
+
+#deck-host .inline-player-frame .inline-source-link.inline-original-audio {
+  inset: 2px auto auto 2px;
+  width: auto;
+  max-width: calc(100% - 36px);
+  height: auto;
+  min-height: 20px;
+  padding: 3px 6px;
+  font-size: clamp(8px,.84vw,12px);
+  line-height: 1.2;
+  text-align: start;
+}
