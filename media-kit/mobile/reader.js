@@ -37,6 +37,9 @@
       if (video !== current && !video.paused) video.pause();
     }
     for (const shell of document.querySelectorAll('.yt-shell.playing')) if (shell !== current) closeFilm(shell);
+    for (const shell of document.querySelectorAll('.ig-shell')) {
+      if (shell !== current && shell.querySelector('iframe')) shell.closest('details').open = false;
+    }
   }
   document.addEventListener('play', event => {
     if (!(event.target instanceof HTMLVideoElement)) return;
@@ -69,6 +72,13 @@
   }, true);
   document.addEventListener('toggle', event => {
     if (!(event.target instanceof HTMLDetailsElement)) return;
+    for (const shell of event.target.querySelectorAll('.ig-shell')) {
+      if (!event.target.open) shell.querySelector('iframe')?.remove();
+      else if (!shell.querySelector('iframe')) {
+        stopOtherFilms(shell);
+        shell.append(shell.querySelector('template').content.cloneNode(true));
+      }
+    }
     if (!event.target.open) {
       event.target.querySelectorAll('video').forEach(video => video.pause());
       event.target.querySelectorAll('.yt-shell.playing').forEach(shell => closeFilm(shell));

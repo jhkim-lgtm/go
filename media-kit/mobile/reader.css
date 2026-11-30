@@ -103,7 +103,8 @@ details[open]>summary::after{content:"−"}
 .work-detail .detail-body{display:grid;grid-template-columns:minmax(140px,280px) minmax(0,1fr);gap:18px}
 .work-detail .work-visual{aspect-ratio:4/3;align-self:start}
 .work-detail .work-visual img,.work-detail .work-visual video{object-fit:contain}
-.work-caption{color:var(--muted);font-size:.76rem}
+.work-detail .work-visual.ig-shell{aspect-ratio:auto;max-height:none;width:min(100%,365px)}
+.ig-shell iframe{display:block;width:100%;height:clamp(430px,155vw,565px);border:0}
 .plan-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
 .plan{border-top:1px solid var(--rule);padding-top:12px}
 .plan-top{gap:8px}
