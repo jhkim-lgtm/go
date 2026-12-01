@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T00:05:18.946734+09:00",
+ "updatedAt": "2026-12-01T12:05:18.274268+09:00",
  "month": "2026-12",
  "scope": "자체 집행 팔로워 성장 광고만 집계 (시승 리드 등 별도 캠페인 제외)",
  "accounts": [
@@ -27,15 +27,15 @@
    },
    "todayPartial": {
     "date": "2026-12-01",
-    "spend": 0
+    "spend": 38566
    },
-   "mtdSpend": 0,
+   "mtdSpend": 38566,
    "planDaily": 100000,
    "planNote": "챔피언 5만 + 신규 테스트 최대 5만 (통상 5~7만)"
   }
  ],
  "totals": {
   "yesterday": 0,
-  "mtdSpend": 0
+  "mtdSpend": 38566
  }
 }
