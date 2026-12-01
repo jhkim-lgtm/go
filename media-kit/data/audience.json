@@ -1,8 +1,13 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "followers": {
     "1club.jp": 28673,
-    "1club.kr": 313233,
+    "1club.kr": 313161,
     "myfirstkorea": 114530
+  },
+  "observedOn": {
+    "1club.jp": "2026-11-30",
+    "1club.kr": "2026-12-01",
+    "myfirstkorea": "2026-11-30"
   }
 }
