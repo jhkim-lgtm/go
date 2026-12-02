@@ -192,14 +192,14 @@ header {
 }
 .logos {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #050505;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: #000;
   border-bottom: 1px solid var(--line);
 }
 .logos li {
   display: grid;
   place-items: center;
-  min-height: 78px;
+  min-height: 74px;
   border-top: 1px solid var(--line);
 }
 .logos img {
@@ -523,14 +523,162 @@ footer a {
   }
 }
 
+
+.client-list > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.client-list dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  padding: 0;
+  list-style: none;
+}
+.client-list a {
+  text-decoration: underline;
+  text-decoration-color: #61605d;
+  text-underline-offset: 3px;
+}
+.client-list i {
+  font-size: 10px;
+}
+.channels p, .network-grid p, .service-list p, .forthcoming {
+  color: var(--muted);
+  line-height: 1.62;
+}
+.channels p {
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+.network-title {
+  margin: 30px 0 10px;
+  font-size: 17px;
+  font-weight: 580;
+}
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.network-grid > div, .service-list li {
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.network-grid h4, .service-list h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  font-weight: 620;
+}
+.network-grid p, .service-list p {
+  font-size: 15px;
+}
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 15px;
+  margin-top: 5px;
+}
+.source-links a {
+  padding: 3px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+.forthcoming {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.services-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(22px, 5vw, 62px);
+}
+.service-image {
+  margin: 0;
+  position: relative;
+  align-self: stretch;
+  isolation: isolate;
+}
+.service-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+}
+.service-image figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 48px 16px 13px;
+  color: #fff;
+  background: linear-gradient(transparent,rgba(0,0,0,.78));
+  font-size: 13px;
+}
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.service-list li {
+  padding: clamp(12px,1.8vw,22px) 0;
+}
+@media (max-width: 800px) {
+  .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .services-layout { gap: 22px; }
+}
+@media (max-width: 680px) {
+  .services-layout { grid-template-columns: 1fr; gap: 16px; }
+  .service-image { align-self: start; }
+  .service-image img { position: static; aspect-ratio: 1.9; height: auto; }
+  .network-grid { grid-template-columns: 1fr; gap: 6px; }
+  .network-grid > div { padding: 9px 0 5px; }
+  .channels p { font-size: 12px; }
+  .contents a { white-space: nowrap; }
+}
 @media (max-width: 480px) {
-  .logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logos li { min-height: 55px; }
+  .logos img { width: min(100%, 132px); }
+}
+
+/* The feed is 4:5 and the article is 1:2. At an equal height their widths are 8:5. */
+#campaign .works {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: clamp(6px, 1vw, 12px);
+  align-items: start;
+}
+
+#campaign .art {
+  display: block;
+  height: auto;
+  background: transparent;
+}
+
+#campaign .art img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 821px) {
+  #campaign .case-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(28px, 4vw, 54px);
   }
-  .logos li {
-    min-height: 57px;
-  }
-  .logos img {
-    width: min(100%, 136px);
+}
+
+@media (max-width: 820px) {
+  #campaign .case-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
