@@ -2,9 +2,11 @@
   const area = document.querySelector('main');
   if (!area) return;
 
-  const ja = document.documentElement.lang === 'ja';
-  const labels = ja
+  const lang = document.documentElement.lang;
+  const newCasesOnly = document.currentScript?.hasAttribute('data-portfolio-only');
+  const labels = lang === 'ja'
     ? ['再生', '一時停止', '再生位置', 'ミュート', 'ミュートを解除', '全画面表示', '全画面を終了', '動画を読み込めません。元の投稿からご覧ください。']
+    : lang === 'en' ? ['Play','Pause','Seek','Mute','Unmute','Full screen','Exit full screen','The video could not load. Open the original post to watch.']
     : ['재생', '일시정지', '재생 위치', '음소거', '음소거 해제', '전체 화면', '전체 화면 종료', '영상을 불러오지 못했습니다. 원본 게시물에서 볼 수 있습니다.'];
   const glyphs = {
     play: '<path d="M7 3.5v17l13-8.5z" fill="currentColor" stroke="none"/>',
@@ -30,7 +32,8 @@
     return button;
   };
 
-  area.querySelectorAll('video[controls]').forEach(video => {
+  const videos = area.querySelectorAll(newCasesOnly ? 'video.pf-video[controls]' : 'video[controls]');
+  videos.forEach(video => {
     const player = document.createElement('div');
     player.className = 'compact-film';
     const bar = document.createElement('div');
@@ -114,6 +117,17 @@
     syncPlay(); syncMute(); syncFull(); syncTimeline();
   });
 
+  function openLinkedGroup() {
+    const group = document.getElementById(location.hash.slice(1));
+    if (group?.matches('details.pf-disclosure')) group.open = true;
+  }
+  openLinkedGroup();
+  window.addEventListener('hashchange', openLinkedGroup);
+  area.querySelectorAll('details.pf-disclosure').forEach(group => {
+    group.addEventListener('toggle', () => {
+      if (!group.open) group.querySelectorAll('video').forEach(video => video.pause());
+    });
+  });
   area.querySelectorAll('.luxury-open').forEach(button => {
     const dialog = document.getElementById(button.getAttribute('aria-controls'));
     if (!dialog || typeof dialog.showModal !== 'function') return;

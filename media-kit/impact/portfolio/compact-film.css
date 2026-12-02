@@ -1,0 +1,40 @@
+.compact-film { position: relative; width: 100%; min-width: 0; background: #050505; }
+.compact-film > video { display: block; }
+.compact-film > video::-webkit-media-controls,
+.compact-film > video::-webkit-media-controls-start-playback-button { display: none !important; }
+main .compact-film > img.compact-film-poster {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  display: block; background: #050505; pointer-events: none;
+}
+main .compact-film > img.compact-film-poster[hidden], .compact-film-error[hidden] { display: none; }
+.compact-film-bar {
+  position: absolute; inset: auto 0 0; display: grid; align-items: center;
+  grid-template-columns: 22px minmax(15px,1fr) auto 22px 22px;
+  gap: 2px; min-height: 30px; padding: 0 3px; color: white; background: rgba(0,0,0,.86);
+  line-height: 1;
+}
+.compact-film-bar button {
+  appearance: none; border: 0; margin: 0; padding: 3px; min-height: 29px;
+  background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center;
+}
+.compact-film-bar svg { width: 15px; height: 15px; display: block; }
+.compact-film-bar input {
+  appearance: none; width: 100%; min-width: 0; height: 23px; margin: 0; padding: 0;
+  cursor: pointer; display: block; background: transparent; accent-color: #fff;
+}
+.compact-film-bar input::-webkit-slider-runnable-track { height: 3px; border-radius: 4px; background: #9c9c9c; }
+.compact-film-bar input::-moz-range-track { height: 3px; border-radius: 4px; background: #9c9c9c; }
+.compact-film-bar input::-webkit-slider-thumb {
+  appearance: none; width: 8px; height: 8px; border-radius: 100%; background: #fff; margin-top: -2.5px;
+}
+.compact-film-bar input::-moz-range-thumb { border: none; width: 8px; height: 8px; background: white; border-radius: 100%; }
+.compact-film-time { padding-inline: 2px; font: 10px/1.2 KitSans,Arial,sans-serif; font-variant-numeric: tabular-nums; }
+.compact-film-bar :focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 2px; }
+.compact-film-error { position: absolute; bottom: 33px; inset-inline: 5px; padding: 5px; background: #171717; color: #fff; font-size: 12px; }
+.compact-film:fullscreen, .compact-film.compact-film-expanded {
+  display: grid; place-items: center; width: 100%; height: 100%; background: black;
+}
+.compact-film.compact-film-expanded { position: fixed; inset: 0; z-index: 100; }
+main .compact-film:fullscreen > video, main .compact-film.compact-film-expanded > video {
+  width: 100%; height: 100%; object-fit: contain; max-height: 100vh;
+}
