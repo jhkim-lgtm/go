@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T00:05:16.975003+09:00",
+ "updatedAt": "2026-12-07T12:05:16.304313+09:00",
  "month": "2026-12",
  "scope": "자체 집행 팔로워 성장 광고만 집계 (시승 리드 등 별도 캠페인 제외)",
  "accounts": [
@@ -23,19 +23,19 @@
    "label": "롤스로이스 (@rollsroycecarsseoul)",
    "yesterday": {
     "date": "2026-12-06",
-    "spend": 112725
+    "spend": 113201
    },
    "todayPartial": {
     "date": "2026-12-07",
-    "spend": 0
+    "spend": 35162
    },
-   "mtdSpend": 604068,
+   "mtdSpend": 639706,
    "planDaily": 100000,
    "planNote": "챔피언 5만 + 신규 테스트 최대 5만 (통상 5~7만)"
   }
  ],
  "totals": {
-  "yesterday": 112725,
-  "mtdSpend": 604068
+  "yesterday": 113201,
+  "mtdSpend": 639706
  }
 }
