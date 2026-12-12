@@ -15,7 +15,7 @@
   :root{--bg:#10151a;--surface:#171f25;--ink:#edf3f2;--muted:#b4c1c5;--dim:#8fa1a8;--line:#354249;--accent:#a8efd5;--warm:#ffd3a3;--wide:1232px}
   *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.62;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-underline-offset:.28em}a:hover{color:var(--accent)}button,input{font:inherit}.wrap{width:min(var(--wide),calc(100% - clamp(40px,10vw,142px)));margin-inline:auto}
-  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:4px}.skip{position:fixed;top:8px;left:10px;z-index:50;transform:translateY(-200%);background:var(--ink);color:var(--bg);padding:8px 16px}.skip:focus{transform:none}.skip:hover{color:#132620}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:4px}.skip{position:fixed;top:8px;left:10px;z-index:50;transform:translateY(-200%);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 16px}.skip:focus{transform:none;opacity:1;pointer-events:auto}.skip:hover{color:#132620}
   header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}.brand{display:flex;align-items:center;gap:18px}.brand img{display:block;width:100px;height:auto}.brand span{padding-left:18px;border-left:1px solid var(--line);color:var(--muted);font-size:14px}.nav{display:flex;gap:24px;align-items:center;color:var(--muted);font-size:14px}.nav a{padding-block:12px;text-decoration:none}.nav .access{border-bottom:1px solid #85a99c;color:var(--accent)}
   h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.22;text-wrap:balance}.hero{padding:clamp(56px,7vw,103px) 0 clamp(60px,6.6vw,94px);background:radial-gradient(ellipse at 88% 68%,#1a2d30 0%,transparent 52%)}.hero-grid{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:clamp(28px,5vw,80px)}.chapter{color:var(--accent);font-size:15px;font-weight:620;letter-spacing:.025em;margin-bottom:21px;display:flex;align-items:center;gap:10px}.chapter:before{content:"";width:26px;height:2px;background:currentColor}
   h1{font-size:clamp(52px,5.5vw,86px);letter-spacing:-.068em;font-weight:690;line-height:1.1}.accent{color:var(--accent)}.lede{max-width:32em;font-size:clamp(17px,1.32vw,20px);color:var(--muted);margin-top:26px;line-height:1.72}.actions{display:flex;align-items:center;gap:23px;margin-top:30px;flex-wrap:wrap}.primary,.text-link{display:inline-flex;min-height:44px;align-items:center;gap:12px;font-weight:650;font-size:15px;transition:transform .16s,color .16s}.primary{padding:10px 16px;background:var(--accent);border:1px solid var(--accent);color:#132620;text-decoration:none;border-radius:4px}.primary:hover{color:#0c1714;background:#c3f8e5;transform:translateY(-2px)}.text-link:hover{transform:translateY(-1px)}.arrow{font-weight:500;font-family:inherit}.chart-block{border-top:2px solid #85c9b0;border-bottom:1px solid var(--line);padding:17px 0 14px;min-width:0}.chart-head{display:flex;gap:18px;align-items:baseline;justify-content:space-between;font-size:14px;color:var(--muted)}.chart-head strong{color:var(--ink);font-size:18px}.chart-canvas{display:block;width:100%;height:225px;margin-top:12px}.chart-note{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:13px}.chart-note strong{color:var(--accent);font-variant-numeric:tabular-nums}
@@ -37,14 +37,14 @@
       <div class="chart-block" data-enter><div class="chart-head"><strong>매각가에 따른 투자 손익</strong><span>계산기와 연동 · 가상 예시</span></div><canvas class="chart-canvas" id="chart" role="img" aria-label="매각 시점에 보통주주에게 귀속되는 가치와 우리 투자 손익의 관계"></canvas><div class="chart-note"><span>손익분기 보통주 가치</span><strong id="hero-break">계산 중</strong></div></div>
     </div></section>
     <section class="section" id="structure"><div class="wrap section-grid"><div><p class="chapter">거래 구조</p><h2 class="section-title">먼저 팔아보고,<br>지분은 나중에.</h2><p class="intro">미디어는 유료 고객에게 팔 수 있는 재고입니다. 어떤 조건에서 그 기회를 장기 투자로 바꿀지 정합니다.</p></div>
-    <div><article class="step"><span class="step-index">01</span><div><h3>유상 파일럿으로 수요를 확인합니다</h3><p>제작비와 채널 사용료, 업로드 횟수, 기간을 정합니다. 고객이 지불한 금액에서 환불·할인·원가·플랫폼 수수료·물류비·추가 광고비를 빼고 주문 한 건당 남는 돈을 봅니다. 같은 기간의 비교 채널이나 대조군으로 원래 생겼을 주문을 가늠합니다.</p></div></article>
+    <div><article class="step"><span class="step-index">01</span><div><h3>유상 파일럿으로 수요를 확인합니다</h3><p>제작비와 채널 사용료, 업로드 횟수, 기간을 정합니다. 제작물과 운영 용역은 각각 계약하고 착수금과 잔금 지급일을 적습니다. 고객이 지불한 금액에서 환불·할인·원가·플랫폼 수수료·물류비·추가 광고비를 빼고 주문 한 건당 남는 돈을 봅니다. 같은 기간의 비교 채널이나 대조군으로 원래 생겼을 주문을 가늠합니다.</p></div></article>
     <article class="step"><span class="step-index">02</span><div><h3>추가 판매에는 성과보수를 붙입니다</h3><p>순매출이나 공헌이익 중 무엇을 기준으로 나눌지 계약에 씁니다. 주문 귀속 기간, 반품 확정일, 중복 채널 처리, 정산일과 원장 열람권을 정하면 수익이 언제 입금되는지 계산할 수 있습니다.</p></div></article>
-    <article class="step"><span class="step-index">03</span><div><h3>재구매와 권리를 확인하고 지분을 늘립니다</h3><p>반복 구매에도 이익이 남고, 해당 법인이 판권과 고객 관계를 유지할 수 있을 때 소액 신주 인수를 검토합니다. 다음 투자 시점·가격 산식·포기할 권리를 미리 정하고 추가 제작은 유상으로 발주받습니다.</p></div></article></div></div></section>
+    <article class="step"><span class="step-index">03</span><div><h3>재구매와 권리를 확인하고 지분을 늘립니다</h3><p>반복 구매에도 이익이 남고, 해당 법인이 판권과 고객 관계를 유지할 수 있을 때 소액 신주 인수를 검토합니다. 브랜드 본사가 판권 이전에 동의하고 해당 법인이 계약을 넘겨받는 것을 투자금 납입 조건으로 정합니다. 다음 투자 시점과 가격 산식도 미리 합의합니다.</p></div></article></div></div></section>
     <section class="section calc-section" id="calculator"><div class="wrap"><div class="calc-top"><div><p class="chapter">회수 시나리오</p><h2 class="section-title">결국 얼마가 남을까.</h2><p class="intro">현금뿐 아니라 제작에 쓴 돈과 포기한 광고 이익까지 투자비용에 넣어보세요.</p></div><p class="privacy">가상 예시로 시작합니다. 입력값은 현재 브라우저에서만 계산됩니다.</p></div>
       <div class="calculator"><div class="inputs"><h3>투자 조건</h3><div id="fields" class="fields"></div><div class="tool-bottom"><button type="button" class="reset" id="reset">예시값 복원</button><span class="form-note">숫자를 바꾸면 즉시 계산됩니다.</span></div></div>
-      <div class="results"><h3>예상 세전 경제손익</h3><div class="result-value" id="profit" role="status" aria-live="polite">계산 중</div><p class="form-note">매각대금과 배당에서 전체 경제적 투자비용을 뺀 값입니다.</p><dl>
-      <div class="result-row"><dt>투자비용 합계</dt><dd id="total-cost">—</dd></div><div class="result-row"><dt>희석 후 보유 지분</dt><dd id="final-stake">—</dd></div><div class="result-row"><dt>우리 몫의 누적 배당</dt><dd id="distribution">—</dd></div><div class="result-row"><dt>우리 몫의 매각대금</dt><dd id="proceeds">—</dd></div><div class="result-row"><dt>손익분기 보통주 가치</dt><dd id="threshold">—</dd></div></dl></div></div>
-      <details><summary>금액과 가정 읽는 법</summary><p>보통주 가치는 매각 시점에 순차입금, 우선주 우선회수액 및 거래비용을 반영해 보통주 전체에 귀속되는 금액입니다. 기업가치나 매출액을 그대로 입력하면 회수액이 달라집니다. 매각가는 기존 배당 지급 후의 가치입니다.</p><p>후속 투자는 한 번, 그 뒤에 배당과 매각이 일어난다고 가정합니다. 기존 지분 5%가 20% 희석되면 최종 지분은 4%입니다. 배당 입력란에는 우리 몫을 계산하기 전 동일 보통주 전체에 실제 지급할 총액을 넣습니다. 배당이 없으면 0을 입력하세요.</p><p>제작비는 미보전 직접비로, 기회비용은 같은 시간에 유료 작업으로 벌었을 공헌이익으로 잡습니다. 정가에 직접비를 다시 더하면 비용이 중복됩니다. 결과는 단순 세전 합계이며 수수료 수익, 시간가치, 법인세는 별도로 비교해야 합니다.</p></details><noscript><p>계산기를 사용하려면 브라우저의 JavaScript를 켜주세요. 손익은 희석 후 지분율에 보통주 전체의 매각가와 누적 배당 합계를 곱한 뒤 경제적 투자비용을 빼서 구합니다.</p></noscript>
+      <div class="results"><h3>예상 세전 경제손익</h3><div class="result-value" id="profit" role="status" aria-live="polite">계산 중</div><p class="form-note">우리 몫의 지분 매각대금과 배당, 별도 거래로 실제 받은 금액을 더해 투자비용을 뺍니다.</p><dl>
+      <div class="result-row"><dt>투자비용 합계</dt><dd id="total-cost">—</dd></div><div class="result-row"><dt>희석 후 보유 지분</dt><dd id="final-stake">—</dd></div><div class="result-row"><dt>우리 몫의 누적 배당</dt><dd id="distribution">—</dd></div><div class="result-row"><dt>별도 거래대금 회수액</dt><dd id="received">—</dd></div><div class="result-row"><dt>우리 몫의 매각대금</dt><dd id="proceeds">—</dd></div><div class="result-row"><dt>손익분기 보통주 가치</dt><dd id="threshold">—</dd></div></dl></div></div>
+      <details><summary>금액과 가정 읽는 법</summary><p>보통주 가치는 매각 시점에 순차입금, 우선주 우선회수액 및 거래비용을 반영해 보통주 전체에 귀속되는 금액입니다. 기업가치나 매출액을 그대로 입력하면 회수액이 달라집니다. 매각가는 배당 지급 후 기준입니다. 자산·용역의 미지급대금이 남아 있다면 매각가에 그 채무도 한 번만 반영합니다.</p><p>후속 투자는 한 번, 그 뒤에 배당과 매각이 일어난다고 가정합니다. 기존 지분 5%가 20% 희석되면 최종 지분은 4%입니다. 배당 입력란에는 우리 몫을 계산하기 전 동일 보통주 전체에 실제 지급할 총액을 넣습니다. 배당이 없으면 0을 입력하세요.</p><p>제공한 제작물과 용역에 직접 든 비용, 그 시간에 다른 유료 작업으로 벌 수 있었던 공헌이익을 각각 넣습니다. 견적서의 정가에는 이 두 가지가 겹칠 수 있습니다.</p><p>별도 거래대금에는 자산·용역 대금 중 실제 입금된 금액만 한 번 넣습니다. 이 금액을 직접비에서 미리 빼거나 배당에 포함하면 중복입니다. 약정액과 아직 받지 못한 외상대금은 제외합니다. 세금과 자금이 묶이는 기간은 별도로 비교하세요.</p></details><noscript><p>계산기를 사용하려면 브라우저의 JavaScript를 켜주세요. 손익은 희석 후 지분율에 보통주 전체의 매각가와 누적 배당 합계를 곱하고, 별도 거래에서 실제 받은 대금을 한 번 더한 뒤 투자비용을 빼서 구합니다.</p></noscript>
     </div></section>
     <section class="section" id="cases"><div class="wrap"><p class="chapter">실제 투자 사례</p><h2 class="section-title">어떤 돈을 회수했나.</h2><div class="cases">
     <article class="case"><small>한국 · 마케팅 회사의 브랜드 투자</small><h3>에코마케팅과 글루가</h3><p>에코마케팅은 2019년 젤네일 제조사 글루가 주식 20%를 약 40억 원에 취득했습니다. 2022년 1월 발표한 지분 1%포인트 매각에서는 해당 물량 원가 2억 원을 제외하고 약 18억 원의 투자수익을 발표했습니다.</p><p>2023년 말 연결재무제표에서는 남은 지분 12.66%에 손상차손을 반영해 장부금액이 0원이 됐습니다. 앞서 팔아 회수한 수익과 아직 보유한 지분의 평가 결과는 달랐습니다.</p><div class="links"><a href="https://echomarketing.co.kr/news_view?hmpgBoardType=NEWS&amp;sn=42" target="_blank" rel="noopener noreferrer">2019 투자 발표 ↗</a><a href="https://echomarketing.co.kr/news_view?boardDtlDivCd=&amp;currentPage=0&amp;hmpgBoardType=PRFOMNC&amp;pageSize=4&amp;searchKeyword=&amp;sn=215" target="_blank" rel="noopener noreferrer">일부 매각 공고 ↗</a><a href="https://kind.krx.co.kr/external/2024/03/21/001640/20240321006479/11011.htm" target="_blank" rel="noopener noreferrer">2023 사업보고서 ↗</a></div></article>
@@ -54,18 +54,19 @@
     <div class="check"><dt>우리 돈은 언제 오는가</dt><dd>배당은 법정 배당가능이익 범위에서 결의해야 합니다. 순이익이 나도 재투자하면 배당은 0원일 수 있습니다. 주주가 주식을 파는 거래와 회사가 사업을 파는 거래도 대금 수취인이 다릅니다. 지분 매각에는 매수자와 양도 조건이 필요합니다.<br><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1022059955" target="_blank" rel="noopener noreferrer">상법 제462조 배당 ↗</a> · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032335943" target="_blank" rel="noopener noreferrer">제335조 양도 ↗</a></dd></div>
     <div class="check"><dt>무엇을 내고 받는가</dt><dd>미래 콘텐츠 제작 약속과 이미 검수한 유상 용역채권은 구분합니다. 설립 후 회사가 부담하는 확정 채권을 신주 납입금과 상계하려면 회사 동의, 발행 절차, 미지급액 증빙이 필요합니다. 주식으로 받아도 용역의 시가와 부가세를 확인합니다.<br><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026933793" target="_blank" rel="noopener noreferrer">상법 제421조 ↗</a> · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032154721" target="_blank" rel="noopener noreferrer">부가가치세법 제29조 ↗</a></dd></div>
     <div class="check"><dt>무슨 권리를 확보하나</dt><dd>월별 손익·재고·현금 보고, 관계사 공급가격과 로열티, 후속 투자 참여, 지배주주 매각 시 같은 조건으로 함께 파는 권리를 협의합니다. 주당 가격이 다르면 각 투자 시점·납입 방식·주식 종류·완전희석 주식수를 비교합니다. 회사가 특정 주주의 원금을 무조건 보장하는 약정은 효력이 문제될 수 있습니다.<br><a href="https://www.law.go.kr/LSW/precInfoP.do?evtNo=2021%EB%8B%A4293213" target="_blank" rel="noopener noreferrer">대법원 2021다293213 ↗</a></dd></div>
-    <div class="check"><dt>매체의 신뢰를 지킬 수 있나</dt><dd>지분이나 판매수수료가 상품 추천의 신뢰도에 영향을 미치면 독자가 알아볼 수 있게 경제적 이해관계를 표시합니다. 동종 유료 광고주의 경쟁 제한, 콘텐츠 검수·철회 책임도 계약 전에 확인합니다.<br><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000280130" target="_blank" rel="noopener noreferrer">공정위 추천·보증 심사지침 ↗</a></dd></div>
+    <div class="check"><dt>매체의 신뢰를 지킬 수 있나</dt><dd>지분이나 판매수수료가 상품 추천의 신뢰도에 영향을 미치면 독자가 알아볼 수 있게 경제적 이해관계를 표시합니다. 주식 양도에 필요한 동의와 매각 제한 기간을 확인합니다. 다른 뷰티 고객의 광고·제작·매체 판매를 계속할 수 있도록 경업 제한의 범위와 예외를 명시하고, 콘텐츠 검수와 철회 책임도 정합니다.<br><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000280130" target="_blank" rel="noopener noreferrer">공정위 추천·보증 심사지침 ↗</a></dd></div>
     </dl></div></section>
   </main><footer class="closing"><div class="wrap"><p>공개 연구 가이드 · 법령과 기업 발표는 각 본문의 원문에서 확인할 수 있습니다.</p><a href="#main" class="text-link">맨 위로 <span class="arrow" aria-hidden="true">↑</span></a></div></footer>
   <script>
   const fields=[
     {id:"capital",label:"현금 투자액",unit:"만원",value:5000,max:1e9},
-    {id:"production",label:"미보전 제작비",unit:"만원",value:1000,max:1e9},
+    {id:"production",label:"제작·용역 직접비",unit:"만원",value:1000,max:1e9},
     {id:"opportunity",label:"포기한 광고 이익",unit:"만원",value:500,max:1e9},
     {id:"stake",label:"처음 취득할 지분",unit:"%",value:5,max:100},
     {id:"dilution",label:"후속 투자로 인한 희석",unit:"%",value:20,max:100},
     {id:"equity",label:"매각 시 보통주 전체 가치",unit:"억원",value:30,max:1e7},
-    {id:"dividend",label:"희석 후 보통주 전체 누적 배당",unit:"만원",value:0,max:1e9}
+    {id:"dividend",label:"희석 후 보통주 전체 누적 배당",unit:"만원",value:0,max:1e9},
+    {id:"recovery",label:"별도 거래대금 실제 회수액",unit:"만원",value:0,max:1e9}
   ];
   const element=id=>document.getElementById(id);
   const numberFormat=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:2});
@@ -91,19 +92,22 @@
       if(!ok)valid=false;values[field.id]=v;
     }
     if(!valid){
-      ["total-cost","final-stake","distribution","proceeds","threshold","hero-break"].forEach(id=>element(id).textContent="—");
+      ["total-cost","final-stake","distribution","received","proceeds","threshold","hero-break"].forEach(id=>element(id).textContent="—");
       element("profit").classList.remove("loss");element("profit").textContent="입력값 확인";graphData=null;drawChart();return;
     }
     const cost=values.capital+values.production+values.opportunity;
     const share=values.stake/100*(1-values.dilution/100);
-    const pay=values.dividend*share,proceeds=values.equity*10000*share,gain=proceeds+pay-cost;
-    const breakEven=pay>=cost?0:share>0?(cost-pay)/share/10000:null;
+    const pay=values.dividend*share,proceeds=values.equity*10000*share;
+    const gainBeforeSale=pay+values.recovery-cost;
+    const gain=proceeds+gainBeforeSale;
+    const breakEven=gainBeforeSale>=0?0:share>0?-gainBeforeSale/share/10000:null;
     const breakLabel=breakEven===null?"도달 불가 (보유 지분 0%)":number(breakEven)+"억 원";
     element("total-cost").textContent=won(cost);element("final-stake").textContent=number(share*100)+"%";
-    element("distribution").textContent=won(pay);element("proceeds").textContent=won(proceeds);
+    element("distribution").textContent=won(pay);element("received").textContent=won(values.recovery);
+    element("proceeds").textContent=won(proceeds);
     element("profit").textContent=(gain>0?"+":"")+won(gain);element("profit").classList.toggle("loss",gain<0);
     element("threshold").textContent=breakLabel;element("hero-break").textContent=breakLabel;
-    graphData={cost,share,pay,breakEven,exit:values.equity,gain};drawChart();
+    graphData={gainBeforeSale,share,breakEven,exit:values.equity,gain};drawChart();
   }
   function drawChart(){
     const canvas=element("chart"),rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);
@@ -112,13 +116,13 @@
     ctx.font="12px Pretendard, sans-serif";ctx.fillStyle="#b4c1c5";
     if(!graphData){ctx.fillText("입력값을 확인하면 그래프를 표시합니다.",5,h/2);canvas.setAttribute("aria-label","입력값을 확인하면 그래프를 표시합니다.");return;}
     const d=graphData,limit=Math.max(d.exit*1.23,Math.min(d.breakEven||0,Math.max(1,d.exit)*2)*1.18,1);
-    const lossZero=d.pay-d.cost,end=lossZero+d.share*limit*10000,high=Math.max(end,0,1),low=Math.min(lossZero,0);
+    const start=d.gainBeforeSale,end=start+d.share*limit*10000,high=Math.max(end,0,1),low=Math.min(start,0);
     const left=10,right=w-15,top=36,bottom=h-35,toX=n=>left+n/limit*(right-left),toY=n=>bottom-(n-low)/(high-low)*(bottom-top);
     function line(x1,y1,x2,y2,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
     for(let i=0;i<=4;i++)line(left+(right-left)*i/4,top,left+(right-left)*i/4,bottom,"#354346",.65);
     for(let i=0;i<=3;i++)line(left,top+(bottom-top)*i/3,right,top+(bottom-top)*i/3,"#354346",.65);
     const y0=toY(0);ctx.setLineDash([4,5]);line(left,y0,right,y0,"#98a8ab",1);ctx.setLineDash([]);
-    line(left,toY(lossZero),right,toY(end),"#a8efd5",3);
+    line(left,toY(start),right,toY(end),"#a8efd5",3);
     const x=toX(d.exit),y=toY(d.gain);ctx.fillStyle="#a8efd5";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
     ctx.textAlign="left";ctx.fillStyle="#b4c1c5";ctx.fillText("손익 (만원)",left,15);ctx.fillText("0억",left,h-12);
     ctx.textAlign="right";ctx.fillText("보통주 전체 가치 (억원)",right,h-12);
