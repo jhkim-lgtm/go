@@ -34,6 +34,29 @@ def reachable(url, slug):
         print(f"{slug}: 새 연결 확인 대기 ({type(exc).__name__})", file=sys.stderr)
         return False
 
+def integrate_remote(run):
+    """Fetch origin/main and replay local commits on top of it. False = leave for the next cycle."""
+    fetched = run("git", "fetch", "origin", "main")
+    if fetched.returncode != 0:
+        print("고정 링크 원격 확인 실패 — 다음 주기 자동 재시도", file=sys.stderr)
+        print(fetched.stderr, file=sys.stderr)
+        return False
+    behind = run("git", "rev-list", "--count", "HEAD..origin/main")
+    if behind.returncode != 0:
+        print(behind.stderr, file=sys.stderr)
+        return False
+    if not int(behind.stdout.strip() or "0"):
+        return True
+    # autoStash: 다른 작업이 같은 폴더에 아직 커밋하지 않은 변경을 두었어도 보존한다.
+    rebased = run("git", "-c", "rebase.autoStash=true", "rebase", "origin/main")
+    if rebased.returncode != 0:
+        run("git", "rebase", "--abort")
+        print("고정 링크 원격 반영 실패(충돌) — 수동 확인 필요", file=sys.stderr)
+        print(rebased.stderr, file=sys.stderr)
+        return False
+    return True
+
+
 SERVICES = [
     ("mirror", "1%CLUB 글로벌 미러링",
      "/Users/bk/sales-agent/global-mirror/hub/public_url.txt"),
@@ -142,6 +165,11 @@ def main():
             print("고정 링크 배포 연결 확인 대기 — 다음 주기 자동 재시도", file=sys.stderr)
             print(check.stdout or check.stderr, file=sys.stderr)
             return
+        # 같은 저장소에 다른 게시 작업(매체소개서 등)이 먼저 올리면 push가 거절된다.
+        # 2026-10-29~12-18에 그 상태로 멈춰 고정 링크 4개가 죽은 주소를 가리켰다.
+        # 올리기 전에 원격을 받아 그 위에 다시 얹는다. 서로 다른 파일이라 충돌이 없어야 정상이다.
+        if not integrate_remote(run):
+            sys.exit(1)
         p = run("git", "push", "origin", "main")
         if p.returncode != 0:
             print(p.stderr, file=sys.stderr)
