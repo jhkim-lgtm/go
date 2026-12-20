@@ -1,293 +1,650 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11151b"><title>꿈보다 먼저 해 본 일들 · 김준형 | 비즈까페 펠로우십</title>
-<meta name="description" content="26명이 시작한 한달쓰기에서 럭셔리 매거진까지. 김준형의 창업 이야기와 오늘 밤의 작은 약속.">
-<meta property="og:title" content="꿈보다 먼저 해 본 일들 · 김준형"><meta property="og:description" content="비즈까페 펠로우십 · 2026년 12월 20일"><meta property="og:image" content="https://jhkim-lgtm.github.io/go/bzcf/assets/share.jpg">
-<link rel="icon" href="assets/favicon.ico"><link rel="preload" href="assets/font.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Pretendard;src:url(assets/font.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--ink:#11151b;--fg:#f8faff;--muted:#d3dce9;--blue:#4a95ff;--line:rgba(230,240,255,.22);--glass:rgba(16,24,38,.59);--pad:6.25vw;--top:max(env(safe-area-inset-top),5.9dvh);--base:max(env(safe-area-inset-bottom),5.2dvh);--foot:clamp(44px,3.9vw,64px);font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;background:var(--ink);color:var(--fg);font-synthesis:none}
-*{box-sizing:border-box}
-body,h1,h2,p{margin:0}body{min-height:100vh;min-height:100dvh;overflow:hidden;letter-spacing:-.02em;word-break:keep-all}
-button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button{border:0;padding:0;background:none;display:grid;place-items:center}
-button[disabled]{cursor:default;opacity:.36}
-:focus-visible{outline:3px solid #97c5ff;outline-offset:4px}::selection{background:#2466b8;color:white}
-svg{display:block;width:1.42em;height:1.42em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-[hidden]{display:none!important}
-#deck,.page,.scene,.scene:after,.blur{position:absolute;inset:0}
-#deck{isolation:isolate;touch-action:pan-y pinch-zoom;overflow:hidden}
-.page{display:flex;flex-direction:column;justify-content:center;isolation:isolate;background:var(--ink);overflow:hidden;padding:0 var(--pad)}
-.scene,.blur{z-index:-2;pointer-events:none}
-.scene:after{content:'';background:linear-gradient(90deg,rgba(6,11,19,.91),rgba(5,10,18,.77) 30%,rgba(6,11,19,.38) 58%,rgba(6,11,19,.06) 79%),linear-gradient(0deg,rgba(6,11,19,.86),transparent 30%,transparent 69%,rgba(6,11,19,.64))}
-.photo{width:100%;height:100%;object-fit:cover;object-position:var(--pos);display:block}
-.blur{z-index:-1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);mask-image:linear-gradient(to right,#0009,transparent 60%);-webkit-mask-image:linear-gradient(to right,#0009,transparent 60%)}
-.copy{width:max-content;max-width:100%;position:relative}
-h1,h2{font-weight:735;letter-spacing:-.039em;line-height:1.18;font-size:calc(min(5.26vw,9.2dvh)*var(--size));text-wrap:balance}
-.line{display:block}
-.cover h1{font-size:min(8.3vw,14.2dvh);line-height:1.07;font-weight:780}
-.cover h1 span:last-child:after{content:'';background:var(--blue);border-radius:50%;width:.145em;height:.145em;margin-left:.085em;display:inline-block}
-.cover .scene:after{background:linear-gradient(90deg,rgba(4,10,20,.94),rgba(5,15,33,.78) 28%,rgba(9,21,38,.4) 50%,rgba(0,0,0,.02) 72%),linear-gradient(0deg,rgba(4,11,21,.97),transparent 32%,transparent 71%,rgba(4,11,21,.71))}
-.cover .blur{mask-image:linear-gradient(90deg,#000 3%,#0008 40%,transparent 64%);-webkit-mask-image:linear-gradient(90deg,#000 3%,#0008 40%,transparent 64%)}
-.detail{font-size:min(1.74vw,3.2dvh);color:var(--muted);font-weight:500;margin-top:3.8dvh;line-height:1.46}
-.cover .detail{font-size:min(1.65vw,3.5dvh);margin-top:4.9dvh}
-.source{display:inline-flex;min-height:44px;align-items:center;gap:.45em;color:#e6efff;text-decoration:none;font-size:clamp(14px,1.24vw,24px);margin-top:2.2dvh;font-weight:550}
-.source span{border-bottom:1px solid #ffffff75;padding:.18em 0}
-.source svg{width:1.12em;stroke-width:2}
-.source:hover{color:#9cc7ff}.source:hover span{border-color:currentColor}
-.cinema,.ending{align-items:center;text-align:center}
-.cinema .scene:after,.ending .scene:after{background:linear-gradient(0deg,rgba(4,11,21,.85),rgba(4,11,21,.44) 24%,rgba(4,11,21,.58) 60%,rgba(4,11,21,.7))}
-.cinema .blur,.ending .blur{display:none}
-.cinema h2,.ending h2{font-size:calc(min(6.1vw,10.6dvh)*var(--size));line-height:1.23;text-shadow:0 .045em .44em #0007}
-.ending .scene:after{background:linear-gradient(0deg,#060c17ed,#060c176e 63%,#060c17a6)}
-.art .scene{overflow:hidden}
-.art .photo{object-position:50% 44%;filter:blur(65px) saturate(1.22);opacity:.38;transform:scale(1.19)}
-.art .scene:after{background:linear-gradient(105deg,rgba(9,14,21,.97),rgba(10,15,22,.74) 41%,transparent 86%),linear-gradient(0deg,#070e18b5,transparent 40%,#070e1830 78%,#070e1880)}
-.art .blur{display:none}
-.art h2{font-size:calc(min(4.72vw,8.3dvh)*var(--size))}
-.art .copy{max-width:54vw}
-.frame{position:absolute;right:6.8vw;top:16%;width:32.6vw;height:68%;display:grid;place-items:center}
-.frame img{max-height:100%;max-width:100%;display:block;min-width:0;min-height:0;object-fit:contain;border-radius:.65vw;box-shadow:0 2.2vw 5vw #030a134f}
-.frame:has(a){display:flex;align-items:center;justify-content:center}
-.frame a{max-width:100%;max-height:100%;display:contents}
-.frame a:focus-visible img{outline:3px solid #c6e2ff;outline-offset:6px}
-.book .frame img{border-radius:.2vw}
-.art .frame img{width:auto;height:auto}
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11151B">
+<title>15개월을 헤매고 알게 된 것들 · 김준형</title>
+<meta name="description" content="한달어스에서 1%CLUB까지. 2026년 12월 20일 BZCF Fellowship 강연 자료입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="15개월을 헤매고 알게 된 것들">
+<meta property="og:description" content="한달어스에서 1%CLUB까지 · 김준형 · BZCF Fellowship 2026.12.20">
+<meta property="og:url" content="https://jhkim-lgtm.github.io/go/bzcf/">
+<meta property="og:image" content="https://jhkim-lgtm.github.io/go/bzcf/assets/og.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<main class="deck" id="deck">
+<section class="slide s-cover s-split tall" id="s1" data-at="00:00">
+  <div class="ambient" style="background-image:url('assets/img/bk.jpg')"></div>
+  <figure class="media"><img src="assets/img/bk.jpg" alt="카드를 읽고 있는 김준형 대표" decoding="async" fetchpriority="high"></figure>
+  <img class="logo" src="assets/1club-logo-official-white.png" alt="1%CLUB" width="1123" height="213">
+  <div class="plate">
+    <h1>15개월을 헤매고 알게 된 것들</h1>
+    <p>한달어스에서 1%CLUB까지 · 김준형</p>
+    <p class="by">BZCF Fellowship 3기 · 2026.12.20</p>
+  </div>
+  <p class="keys">→ 다음 · F 전체화면 · O 전체 보기 · N 발표 메모 · T 시계</p>
+  <ul class="notes">
+    <li>인사. 콘텐츠로 브랜드와 고객을 연결하는 1%CLUB 대표 김준형입니다.</li>
+    <li>오늘은 잘된 이야기보다 헤맨 이야기를 더 많이 합니다. 투자받고 15개월을 헤맸습니다.</li>
+    <li>T를 누르면 시계가 시작됩니다. N은 이 메모를 켜고 끕니다.</li>
+  </ul>
+</section>
 
-.mast,footer{position:fixed;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:3}
-.mast{top:var(--top);pointer-events:none}
-.mast img{width:min(10vw,17.7dvh);min-width:84px;height:auto;display:block}
-.mast span{font-size:clamp(13px,1.18vw,25px);font-weight:550;color:#e6edf8;letter-spacing:.015em;line-height:1.4;text-shadow:0 2px 10px #0005}
-footer{bottom:var(--base);font-size:clamp(16px,1.27vw,27px);font-weight:550}
-.nav,.glass,.meter{display:flex;align-items:center}
-.nav{gap:.7em}
-.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);border-radius:100px}
-.nav button,#cancel{width:var(--foot);height:var(--foot);border-radius:50%}
-.nav button:not(:disabled):hover,#cancel:hover,#show:hover{background:#deedff21}
-.nav button:active,#show:active{background:#4a95ff44}
-#prev,#next{width:calc(var(--foot)*1.13);border-radius:100px}
-.divider{height:1.25em;width:1px;background:var(--line)}
-#show{min-height:var(--foot);border-radius:100px;display:flex;gap:.8em;padding:0 .55em;margin-left:-.55em}
-.meter{font-variant-numeric:tabular-nums;gap:.75em;font-size:.98em}
-.track{width:clamp(70px,10vw,180px);height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
-#fill{height:100%;background:var(--blue);min-width:5px}
-#total{color:#c3cddc}
-#menu{width:100vw;max-width:none;height:100dvh;max-height:none;background:rgba(8,13,21,.94);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:none;margin:0;padding:0 var(--pad) 5vh;overflow:auto;color:var(--fg);scrollbar-color:#537092 transparent}
-#menu::backdrop{background:rgba(6,10,16,.68)}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:3dvh 14px;position:sticky;top:0;background:#0b111bf7;z-index:1}
-.bar h2{font-size:clamp(25px,2.25vw,48px)}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5vw 1.6vw;padding-top:1vw}
-#list button{display:block;text-align:left;align-self:start;border-radius:10px;scroll-margin-block:18dvh}
-#list img{aspect-ratio:16/8.4;width:100%;object-fit:cover;border-radius:10px;display:block;margin-bottom:.8em}
-#list .fit{object-fit:contain;background:#18202d}
-#list span{font-weight:600;font-size:clamp(15px,1.23vw,25px);line-height:1.38;display:flex;gap:.6em}
-#list b{font-weight:500;color:#95bff9}
-#list button:is(:hover,[aria-current]) img{outline:3px solid var(--blue);outline-offset:2px}
-#keys{color:var(--muted);font-size:15px;margin:0 auto 0 2rem}
-#keys kbd{font-family:inherit;font-weight:700;margin:0 4px 0 18px}
-#status{position:fixed;bottom:17%;margin:auto;left:50%;transform:translateX(-50%);padding:1em 1.5em;background:var(--ink);border-radius:12px;z-index:4}
-#status:empty{display:none}
-@media(max-aspect-ratio:6/5){
- :root{--pad:7vw;--top:max(4.6dvh,env(safe-area-inset-top));--base:max(4dvh,env(safe-area-inset-bottom));--foot:46px}
- .mast img{width:clamp(92px,18vw,145px)}
- .mast span{font-size:clamp(13px,2.7vw,19px)}
- .page{justify-content:flex-end;padding-bottom:calc(var(--base) + var(--foot) + 8.5dvh)}
- .scene:after,.cover .scene:after{background:linear-gradient(0deg,#080f1aff 0%,#080f1ae6 25%,#080f1a88 48%,#080f1a14 72%,#080f1ab8 100%)}
- .cover .photo{object-position:77% 50%;height:87%}
- .cover .blur,.story .blur{mask-image:linear-gradient(0deg,#000 8%,transparent 52%);-webkit-mask-image:linear-gradient(0deg,#000 8%,transparent 52%)}
- .cover h1{font-size:min(13.8vw,10.6dvh);line-height:1.1}
- .detail,.cover .detail{font-size:clamp(15px,3.6vw,24px);margin-top:2.6dvh}
- .cinema,.ending{justify-content:center;padding-bottom:0}
- h2,.cinema h2,.ending h2,.art h2{font-size:calc(min(8.1vw,7.4dvh)*var(--size));line-height:1.27}
- .art{padding-bottom:calc(var(--base) + var(--foot) + 4dvh)}
- .art .copy{max-width:100%}
- .art .frame{top:12%;left:var(--pad);width:calc(100% - 2 * var(--pad));height:42%;right:auto}
- .frame img{border-radius:7px}
- .art .detail{margin-top:1.65dvh}
- .source{margin-top:1dvh;font-size:clamp(14px,3vw,19px)}
- .art .scene:after{background:linear-gradient(0deg,#080f1afc,#080f1ab0 38%,#080f1a20 70%,#080f1a99)}
- .track{width:clamp(41px,12vw,94px)}
- .meter{font-size:14px;gap:9px}
- #show{gap:12px}.nav{gap:8px}
- #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding-top:8px}
- #keys{display:none}
- #list span{font-size:14px;display:block}#list b{margin-right:6px}
-}
-@media(max-aspect-ratio:6/5) and (min-aspect-ratio:7/10){
- .art .frame{height:39%}
- .art h2{font-size:calc(5.6dvh*var(--size))}
- .art .detail{font-size:2.4dvh}
- .art .source{min-height:34px}
- .cover .photo{height:98%}
-}
-@media(max-width:360px){:root{--pad:5vw;--foot:44px}.track{width:32px}#show{gap:7px}.meter{gap:6px}.nav{gap:4px}}
-@media(max-height:500px) and (orientation:landscape){
- :root{--foot:42px;--top:5dvh;--base:4dvh}
- .mast img{min-width:72px}.mast span{font-size:12px}.nav{gap:7px}footer{font-size:14px}
- .source{min-height:32px;font-size:13px;margin-top:1dvh}
- .art .frame{top:15%;height:63%}
-}
-@media print{
- @page{size:1280px 720px;margin:0}
- html,body{width:1280px;height:auto;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- #deck{position:static;overflow:visible}.page,.page[hidden]{display:flex!important;position:relative;width:1280px;height:720px;break-after:page;page-break-after:always}
- .page:last-child{break-after:auto;page-break-after:auto}
- footer,#menu,#status{display:none!important}
-}
+<section class="slide s-split tall" id="s2" data-at="00:40">
+  <div class="ambient" style="background-image:url('assets/img/maserati.jpg')"></div>
+  <figure class="media"><img src="assets/img/maserati.jpg" alt="해 질 무렵 스포츠카에 기대선 남자" decoding="async"></figure>
+  <div class="plate">
+    <h2>“내가 강연하면 뭘 들으러 올래?”</h2>
+    <p>2022년 8월에 친구에게 물었습니다. 답은 ‘독립적으로 살아가기’였습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>한창 헤매던 2022년 여름의 대화. 친구의 답은 ‘독립적으로 살아가기, 사회의 규율에서 벗어나서’.</li>
+    <li>제가 붙인 말은 ‘눈치 안 보고 살아가는 법’. 4년이 지나 오늘 그 주제로 답합니다.</li>
+    <li>정답으로 듣지 말고 한 사람의 기록으로 들어 달라고 말하기.</li>
+  </ul>
+</section>
 
-.cinema:not(:nth-child(7)):not(:nth-child(16)) .copy{
- background:linear-gradient(122deg,rgba(15,24,39,.64),rgba(9,16,26,.34));border:1px solid rgba(223,234,248,.21);border-radius:min(2.35vw,40px);padding:6.25dvh 5vw;
- backdrop-filter:blur(23px) saturate(1.32);-webkit-backdrop-filter:blur(23px) saturate(1.32)
-}
-.cinema:not(:nth-child(7)):not(:nth-child(16)) .scene:after{background:linear-gradient(0deg,#050c19d8,rgba(7,14,25,.1) 30%,rgba(7,14,25,.18) 68%,#050c19ba)}
-@media(max-aspect-ratio:6/5){
- .cinema:not(:nth-child(7)):not(:nth-child(16)) .copy{padding:4.8dvh 3.6vw;border-radius:21px;max-width:96vw}
- .cinema:not(:nth-child(7)):not(:nth-child(16)) h2{font-size:calc(7.4vw * var(--size))}
- .cinema:not(:nth-child(7)):not(:nth-child(16)){padding-inline:3.5vw}
-}
+<section class="slide" id="s3" data-at="02:00">
+  <figure class="media"><img src="assets/img/index.jpg" alt="1%CLUB 브랜드북의 목차 페이지" decoding="async"></figure>
+  <div class="plate">
+    <h2>회사, 여정, 배운 것, 요즘 생각, 콘텐츠, 책</h2>
+    <p>열한 분이 보내 준 질문의 답을 이 순서 안에 넣었습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>순서 안내: 회사 4분, 여정 11분, 배운 것 6분, 요즘 생각 6분, 왜 콘텐츠 5분, 책 3분.</li>
+    <li>질문은 답이 나오는 장에서 다시 읽어 드립니다. 남은 질문은 끝나고 받습니다.</li>
+  </ul>
+</section>
 
-.choice{justify-content:flex-start;padding-top:23dvh}
-.choice .copy{padding:4.4dvh 3.1vw;background:rgba(8,17,28,.45);border:1px solid var(--line);border-radius:2vw;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.choice .scene:after{background:linear-gradient(0deg,#060c19e8,transparent 39%,transparent 64%,#060c19ad),linear-gradient(90deg,#0f1d3157,transparent 70%)}
-.choice .blur{display:none}
-@media(max-aspect-ratio:6/5){
- .choice{padding-top:17dvh}
- .choice .copy{padding:3.3dvh 4.8vw;border-radius:18px}
- .choice h2{font-size:7.1vw}
-}
-</style>
-</head><body>
-<header class="mast"><img src="assets/logo.png" width="1123" height="213" alt="1%CLUB"><span id="section">2026. 12. 20</span></header>
-<main id="deck" aria-label="꿈보다 먼저 해 본 일들" aria-live="polite"><section class="page cover" data-chapter="2026. 12. 20" aria-label="1 / 31" aria-roledescription="슬라이드" style="--pos:73% 49%;--size:1" >
- <div class="scene"><img class="photo" src="assets/map.webp" alt="2018년 겨울, 집에서 보물지도를 띄우고 발표하는 김준형" fetchpriority="high"></div><div class="blur"></div>
- <div class="copy"><h1><span class="line">꿈보다 먼저</span><span class="line">해 본 일들</span></h1><p class="detail">김준형　·　비즈까페 펠로우십</p></div></section><section class="page cinema" data-chapter="2026. 12. 20" aria-label="2 / 31" aria-roledescription="슬라이드" style="--pos:50% 57%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/city.webp" alt="불이 켜진 한밤의 거리" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">밤 11시 59분,</span><span class="line">한 명이 남았습니다.</span></h2><p class="detail">2019년 9월  ·  한달쓰기 둘째 날</p></div></section><section class="page story" data-chapter="2026. 12. 20" aria-label="3 / 31" aria-roledescription="슬라이드" style="--pos:76% 58%;--size:0.9" hidden>
- <div class="scene"><img class="photo" src="assets/phone.webp" alt="휴대전화로 메시지를 쓰는 손" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">스물다섯 명이</span><span class="line">그 한 명을 응원했어요.</span></h2><a class="source" href="https://brunch.co.kr/@188cm-kim/50" target="_blank" rel="noopener noreferrer" aria-label="한달쓰기 사흘째 쓴 글 새 탭에서 열기"><span>한달쓰기 사흘째 쓴 글</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="page story" data-chapter="우리가 하는 일" aria-label="4 / 31" aria-roledescription="슬라이드" style="--pos:60% 57%;--size:0.86" hidden>
- <div class="scene"><img class="photo" src="assets/events-harlan-table.webp" alt="저녁 행사를 위해 차린 할란 테이블" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">럭셔리 매거진을 만들고</span><span class="line">독자를 현장에 초대합니다.</span></h2><a class="source" href="https://jhkim-lgtm.github.io/go/media-kit/" target="_blank" rel="noopener noreferrer" aria-label="매체소개서 새 탭에서 열기"><span>매체소개서</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="page cinema" data-chapter="창업 이전" aria-label="5 / 31" aria-roledescription="슬라이드" style="--pos:45% 50%;--size:0.84" hidden>
- <div class="scene"><img class="photo" src="assets/lecture.webp" alt="무대 앞에 놓인 객석" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">고등학교 2학년 때,</span><span class="line">저도 객석에 앉아 있었어요.</span></h2></div></section><section class="page story" data-chapter="창업 이전" aria-label="6 / 31" aria-roledescription="슬라이드" style="--pos:74% 46%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/waves.webp" alt="파도를 타는 서퍼" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">내일 뭘 할지</span><span class="line">제가 정해야 했어요.</span></h2><p class="detail">발리에서 보낸 한 달</p><a class="source" href="https://www.mk.co.kr/news/it/9990518" target="_blank" rel="noopener noreferrer" aria-label="당시 인터뷰 새 탭에서 열기"><span>당시 인터뷰</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="page cinema" data-chapter="창업 이전" aria-label="7 / 31" aria-roledescription="슬라이드" style="--pos:55% 55%;--size:0.93" hidden>
- <div class="scene"><img class="photo" src="assets/open.webp" alt="읽던 책을 펼쳐 둔 책상" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">독서 모임이 끝나도</span><span class="line">계속 같이할 수 없을까?</span></h2><a class="source" href="https://brunch.co.kr/@188cm-kim/50" target="_blank" rel="noopener noreferrer" aria-label="창업 이야기 새 탭에서 열기"><span>창업 이야기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="page object art" data-chapter="한달어스" aria-label="8 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.91" hidden>
- <div class="scene"><img class="photo" src="assets/handal.jpg" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">26명이 매일 한 편씩</span><span class="line">글을 쓰기로 했습니다.</span></h2><p class="detail">2019년 9월  ·  한달어스의 출발점, 한달쓰기</p><a class="source" href="https://brunch.co.kr/@188cm-kim/51" target="_blank" rel="noopener noreferrer" aria-label="첫 모임의 규칙 새 탭에서 열기"><span>첫 모임의 규칙</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://brunch.co.kr/@188cm-kim/51" target="_blank" rel="noopener noreferrer" aria-label="첫 모임의 규칙 새 탭에서 열기"><img src="assets/handal.jpg" alt="초기 한달어스 로고"></a></div></section><section class="page cinema" data-chapter="한달어스" aria-label="9 / 31" aria-roledescription="슬라이드" style="--pos:53% 45%;--size:0.89" hidden>
- <div class="scene"><img class="photo" src="assets/write.webp" alt="종이 위에 글씨를 쓰는 펜촉" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">처음 자기 얘기를 쓴 분을</span><span class="line">탈락시켜야 할까요?</span></h2><p class="detail">당시 수료 기준  ·  30일 중 27일</p></div></section><section class="page object art" data-chapter="한달어스" aria-label="10 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.84" hidden>
- <div class="scene"><img class="photo" src="assets/brunch.webp" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">여섯 번 떨어진 분이</span><span class="line">일곱 번째에 작가가 됐어요.</span></h2><a class="source" href="https://brunch.co.kr/@188cm-kim/113" target="_blank" rel="noopener noreferrer" aria-label="당시 모집 글 새 탭에서 열기"><span>당시 모집 글</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://brunch.co.kr/@188cm-kim/113" target="_blank" rel="noopener noreferrer" aria-label="당시 모집 글 새 탭에서 열기"><img src="assets/brunch.webp" alt="한달어스가 운영한 브런치 작가되기 프로젝트 표지"></a></div></section><section class="page object art" data-chapter="한달어스" aria-label="11 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.93" hidden>
- <div class="scene"><img class="photo" src="assets/calendar.webp" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">이미 작가가 됐다면</span><span class="line">이 수업을 또 살까요?</span></h2><a class="source" href="https://animalfarmclub.oopy.io/fdce71e0-182c-485b-afbc-e08a9cf498a6" target="_blank" rel="noopener noreferrer" aria-label="당시 강연 기록 새 탭에서 열기"><span>당시 강연 기록</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://animalfarmclub.oopy.io/fdce71e0-182c-485b-afbc-e08a9cf498a6" target="_blank" rel="noopener noreferrer" aria-label="당시 강연 기록 새 탭에서 열기"><img src="assets/calendar.webp" alt="당시 참여자가 따라간 30일 실천 일정표"></a></div></section><section class="page story" data-chapter="한달어스" aria-label="12 / 31" aria-roledescription="슬라이드" style="--pos:42% 50%;--size:0.92" hidden>
- <div class="scene"><img class="photo" src="assets/front.jpg" alt="디캠프 디데이 우승 이후 입주한 프론트원" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">우승하고 나서도</span><span class="line">앞은 잘 안 보였습니다.</span></h2><p class="detail">2021년 7월  ·  디캠프 디데이 우승</p><a class="source" href="https://www.kef.kr/startup/all/2021122205425262556?page=41" target="_blank" rel="noopener noreferrer" aria-label="당시 창업 인터뷰 새 탭에서 열기"><span>당시 창업 인터뷰</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="page story choice" data-chapter="방향을 바꾼 순간" aria-label="13 / 31" aria-roledescription="슬라이드" style="--pos:62% 54%;--size:0.89" hidden>
- <div class="scene"><img class="photo" src="assets/office.webp" alt="창가 책상에서 일하는 한달어스 초기 사무실 풍경" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">15개월째입니다.</span><span class="line">더 해볼까요, 바꿀까요?</span></h2></div></section><section class="page object art" data-chapter="방향을 바꾼 순간" aria-label="14 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.9" hidden>
- <div class="scene"><img class="photo" src="assets/campaign.webp" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">한 달의 기록이</span><span class="line">잡지와 전시가 됐습니다.</span></h2><p class="detail">2022년 10월  ·  삼성한달</p></div><div class="frame"><img src="assets/campaign.webp" alt="삼성한달 프로젝트의 홈파티, 인테리어, 아웃도어, 스포츠 안내 이미지"></div></section><section class="page story" data-chapter="방향을 바꾼 순간" aria-label="15 / 31" aria-roledescription="슬라이드" style="--pos:58% 49%;--size:0.81" hidden>
- <div class="scene"><img class="photo" src="assets/pr-runway.webp" alt="런웨이 양옆의 관객과 취재진" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">잡지 코너에서 보던 걸</span><span class="line">내 피드에서도 볼 수 있다면?</span></h2></div></section><section class="page cinema" data-chapter="방향을 바꾼 순간" aria-label="16 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.87" hidden>
- <div class="scene"><img class="photo" src="assets/about-ysios.webp" alt="어스름 속에 불을 밝힌 이시오스 와이너리" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">어떤 삶이 있는지 알아야</span><span class="line">꿈꿔 볼 수도 있으니까요.</span></h2><a class="source" href="https://1percentclub.kr/about/" target="_blank" rel="noopener noreferrer" aria-label="매거진 소개 새 탭에서 열기"><span>매거진 소개</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="page story" data-chapter="방향을 바꾼 순간" aria-label="17 / 31" aria-roledescription="슬라이드" style="--pos:64% 56%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/desk.webp" alt="펜과 펼쳐진 노트" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">석 달 안에</span><span class="line">첫 고객을 만나자.</span></h2><p class="detail">럭셔리 매거진을 시작하며 세운 기한</p></div></section><section class="page story" data-chapter="방향을 바꾼 순간" aria-label="18 / 31" aria-roledescription="슬라이드" style="--pos:51% 50%;--size:0.96" hidden>
- <div class="scene"><img class="photo" src="assets/editorial-booking.webp" alt="검은색 다이얼 전화기" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">55일째,</span><span class="line">메뉴판이 급해졌어요.</span></h2><p class="detail">2023년 2월 2일  ·  매거진의 첫 거래</p></div></section><section class="page cinema" data-chapter="왜 콘텐츠인가" aria-label="19 / 31" aria-roledescription="슬라이드" style="--pos:54% 42%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/lerici.webp" alt="옷을 만드는 장인의 손" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">잘 만들어서,</span><span class="line">잘 판다.</span></h2><p class="detail">Product × Sales</p></div></section><section class="page post art" data-chapter="왜 콘텐츠인가" aria-label="20 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.93" hidden>
- <div class="scene"><img class="photo" src="assets/paid-kaist.webp" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">창업 지원 프로그램을</span><span class="line">어떻게 소개할까요?</span></h2><a class="source" href="https://www.instagram.com/p/DVdHzpiiQKQ/" target="_blank" rel="noopener noreferrer" aria-label="학생 창업가 인터뷰 새 탭에서 열기"><span>학생 창업가 인터뷰</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://www.instagram.com/p/DVdHzpiiQKQ/" target="_blank" rel="noopener noreferrer" aria-label="학생 창업가 인터뷰 새 탭에서 열기"><img src="assets/paid-kaist.webp" alt="교복 입고 최연소 토스 입사한 05년생 괴물 창업가 게시물 표지"></a></div></section><section class="page post art" data-chapter="왜 콘텐츠인가" aria-label="21 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/paid-sony.webp" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">광고인 걸 알고도</span><span class="line">친구에게 보낼까요?</span></h2><a class="source" href="https://www.instagram.com/p/DVxuN44CQ4Y/" target="_blank" rel="noopener noreferrer" aria-label="소니 협업 원문 새 탭에서 열기"><span>소니 협업 원문</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://www.instagram.com/p/DVxuN44CQ4Y/" target="_blank" rel="noopener noreferrer" aria-label="소니 협업 원문 새 탭에서 열기"><img src="assets/paid-sony.webp" alt="음악 엔지니어의 튜닝을 소개한 소니 이어폰 게시물"></a></div></section><section class="page post art" data-chapter="요즘의 고민" aria-label="22 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:0.91" hidden>
- <div class="scene"><img class="photo" src="assets/napa-vineyard-soil.webp" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">AI 시대에도</span><span class="line">직접 취재하는 이유</span></h2><p class="detail">나파 밸리  ·  조셉 펠프스 와이너리</p><a class="source" href="https://1percentclub.kr/?p=12206" target="_blank" rel="noopener noreferrer" aria-label="현장 취재 기사 새 탭에서 열기"><span>현장 취재 기사</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://1percentclub.kr/?p=12206" target="_blank" rel="noopener noreferrer" aria-label="현장 취재 기사 새 탭에서 열기"><img src="assets/napa-vineyard-soil.webp" alt="나파 밸리 포도밭에서 손에 올려 본 흙"></a></div></section><section class="page story" data-chapter="요즘의 고민" aria-label="23 / 31" aria-roledescription="슬라이드" style="--pos:65% 45%;--size:0.83" hidden>
- <div class="scene"><img class="photo" src="assets/editorial-owned-media.webp" alt="촬영 현장에서 카메라를 향해 이야기하는 사람" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">이제는 그 이야기를 전할</span><span class="line">사람을 키우고 싶습니다.</span></h2></div></section><section class="page cinema" data-chapter="요즘의 고민" aria-label="24 / 31" aria-roledescription="슬라이드" style="--pos:54% 50%;--size:0.86" hidden>
- <div class="scene"><img class="photo" src="assets/meet.webp" alt="테이블 위에서 의견을 주고받는 두 사람" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">대표가 먼저 할 일은</span><span class="line">팀의 불안을 줄이는 겁니다.</span></h2></div></section><section class="page story" data-chapter="다시 스무 살이라면" aria-label="25 / 31" aria-roledescription="슬라이드" style="--pos:66% 50%;--size:0.84" hidden>
- <div class="scene"><img class="photo" src="assets/notebook.webp" alt="휴대전화와 노트북이 놓인 책상" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">어제 뭐가 제일</span><span class="line">불편했어요?</span></h2></div></section><section class="page book art" data-chapter="한달쓰기를 만든 책" aria-label="26 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/book4.jpg" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">누가 누구와</span><span class="line">연결되나요?</span></h2><p class="detail">콘텐츠의 미래  ·  바라트 아난드</p><a class="source" href="https://www.yes24.com/product/goods/56776087" target="_blank" rel="noopener noreferrer" aria-label="책 보기 새 탭에서 열기"><span>책 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://www.yes24.com/product/goods/56776087" target="_blank" rel="noopener noreferrer" aria-label="책 보기 새 탭에서 열기"><img src="assets/book4.jpg" alt="바라트 아난드의 콘텐츠의 미래 표지"></a></div></section><section class="page book art" data-chapter="한달쓰기를 만든 책" aria-label="27 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/book3.jpg" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">시작을 돕는 제약을</span><span class="line">하나만 둔다면?</span></h2><p class="detail">생각이 돈이 되는 순간  ·  앨런 가넷</p><a class="source" href="https://www.yes24.com/product/goods/67546687" target="_blank" rel="noopener noreferrer" aria-label="책 보기 새 탭에서 열기"><span>책 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://www.yes24.com/product/goods/67546687" target="_blank" rel="noopener noreferrer" aria-label="책 보기 새 탭에서 열기"><img src="assets/book3.jpg" alt="앨런 가넷의 생각이 돈이 되는 순간 표지"></a></div></section><section class="page book art" data-chapter="한달쓰기를 만든 책" aria-label="28 / 31" aria-roledescription="슬라이드" style="--pos:50% 50%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/book5.jpg" alt="" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">한 달 뒤에도 기억할</span><span class="line">순간은 언제일까요?</span></h2><p class="detail">순간의 힘  ·  칩 히스, 댄 히스</p><a class="source" href="https://www.yes24.com/product/goods/62067431" target="_blank" rel="noopener noreferrer" aria-label="책 보기 새 탭에서 열기"><span>책 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="frame"><a class="objectlink" href="https://www.yes24.com/product/goods/62067431" target="_blank" rel="noopener noreferrer" aria-label="책 보기 새 탭에서 열기"><img src="assets/book5.jpg" alt="칩 히스와 댄 히스의 순간의 힘 표지"></a></div></section><section class="page story" data-chapter="오늘의 약속" aria-label="29 / 31" aria-roledescription="슬라이드" style="--pos:57% 61%;--size:1" hidden>
- <div class="scene"><img class="photo" src="assets/typing.webp" alt="빈 공책 위에 올려놓은 손과 펜" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">계속 미뤄 온 일을</span><span class="line">하나만 적어보세요.</span></h2></div></section><section class="page cinema" data-chapter="오늘의 약속" aria-label="30 / 31" aria-roledescription="슬라이드" style="--pos:59% 58%;--size:0.91" hidden>
- <div class="scene"><img class="photo" src="assets/sky.webp" alt="산등성이 위에 홀로 서 있는 사람" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">오늘 밤 11시 59분까지</span><span class="line">누구에게 뭘 보낼 건가요?</span></h2></div></section><section class="page ending" data-chapter="오늘의 약속" aria-label="31 / 31" aria-roledescription="슬라이드" style="--pos:55% 56%;--size:0.83" hidden>
- <div class="scene"><img class="photo" src="assets/path.webp" alt="저녁 햇빛이 비치는 산길" fetchpriority="low"></div><div class="blur"></div>
- <div class="copy"><h2><span class="line">오늘은 여러분이</span><span class="line">한 사람의 첫 독자가 되어 주세요.</span></h2></div></section></main>
-<footer><button id="show" title="전체 슬라이드 (M)" aria-label="전체 슬라이드 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="meter"><span id="num">01</span><span class="track"><span style="display:block" id="fill"></span></span><span id="total">31</span></span></button>
-<nav class="nav" aria-label="발표 조작"><div class="glass"><button type="button" id="prev" aria-label="이전 장 (←)" title="이전 장 (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="m14.5 5-7 7 7 7"/></svg></button><span class="divider"></span><button type="button" id="next" aria-label="다음 장 (→)" title="다음 장 (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="m9.5 5 7 7-7 7"/></svg></button></div><div class="glass" id="fullwrap"><button type="button" id="full" aria-label="전체 화면 (F)" title="전체 화면 (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></nav></footer>
-<dialog id="menu" aria-labelledby="all"><div class="bar"><h2 id="all">전체 슬라이드</h2><p id="keys"><kbd>← →</kbd> 이동 <kbd>F</kbd> 전체 화면 <kbd>M</kbd> 목차 <kbd>Esc</kbd> 닫기</p><button type="button" id="cancel" aria-label="목차 닫기" title="목차 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path  d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="list"><button data-i="0"><img class="" src="assets/map.webp" alt=""><span><b>01</b>꿈보다 먼저 해 본 일들</span></button><button data-i="1"><img class="" src="assets/city.webp" alt=""><span><b>02</b>밤 11시 59분, 한 명이 남았습니다.</span></button><button data-i="2"><img class="" src="assets/phone.webp" alt=""><span><b>03</b>스물다섯 명이 그 한 명을 응원했어요.</span></button><button data-i="3"><img class="" src="assets/events-harlan-table.webp" alt=""><span><b>04</b>럭셔리 매거진을 만들고 독자를 현장에 초대합니다.</span></button><button data-i="4"><img class="" src="assets/lecture.webp" alt=""><span><b>05</b>고등학교 2학년 때, 저도 객석에 앉아 있었어요.</span></button><button data-i="5"><img class="" src="assets/waves.webp" alt=""><span><b>06</b>내일 뭘 할지 제가 정해야 했어요.</span></button><button data-i="6"><img class="" src="assets/open.webp" alt=""><span><b>07</b>독서 모임이 끝나도 계속 같이할 수 없을까?</span></button><button data-i="7"><img class="fit" src="assets/handal.jpg" alt=""><span><b>08</b>26명이 매일 한 편씩 글을 쓰기로 했습니다.</span></button><button data-i="8"><img class="" src="assets/write.webp" alt=""><span><b>09</b>처음 자기 얘기를 쓴 분을 탈락시켜야 할까요?</span></button><button data-i="9"><img class="fit" src="assets/brunch.webp" alt=""><span><b>10</b>여섯 번 떨어진 분이 일곱 번째에 작가가 됐어요.</span></button><button data-i="10"><img class="fit" src="assets/calendar.webp" alt=""><span><b>11</b>이미 작가가 됐다면 이 수업을 또 살까요?</span></button><button data-i="11"><img class="" src="assets/front.jpg" alt=""><span><b>12</b>우승하고 나서도 앞은 잘 안 보였습니다.</span></button><button data-i="12"><img class="" src="assets/office.webp" alt=""><span><b>13</b>15개월째입니다. 더 해볼까요, 바꿀까요?</span></button><button data-i="13"><img class="fit" src="assets/campaign.webp" alt=""><span><b>14</b>한 달의 기록이 잡지와 전시가 됐습니다.</span></button><button data-i="14"><img class="" src="assets/pr-runway.webp" alt=""><span><b>15</b>잡지 코너에서 보던 걸 내 피드에서도 볼 수 있다면?</span></button><button data-i="15"><img class="" src="assets/about-ysios.webp" alt=""><span><b>16</b>어떤 삶이 있는지 알아야 꿈꿔 볼 수도 있으니까요.</span></button><button data-i="16"><img class="" src="assets/desk.webp" alt=""><span><b>17</b>석 달 안에 첫 고객을 만나자.</span></button><button data-i="17"><img class="" src="assets/editorial-booking.webp" alt=""><span><b>18</b>55일째, 메뉴판이 급해졌어요.</span></button><button data-i="18"><img class="" src="assets/lerici.webp" alt=""><span><b>19</b>잘 만들어서, 잘 판다.</span></button><button data-i="19"><img class="fit" src="assets/paid-kaist.webp" alt=""><span><b>20</b>창업 지원 프로그램을 어떻게 소개할까요?</span></button><button data-i="20"><img class="fit" src="assets/paid-sony.webp" alt=""><span><b>21</b>광고인 걸 알고도 친구에게 보낼까요?</span></button><button data-i="21"><img class="fit" src="assets/napa-vineyard-soil.webp" alt=""><span><b>22</b>AI 시대에도 직접 취재하는 이유</span></button><button data-i="22"><img class="" src="assets/editorial-owned-media.webp" alt=""><span><b>23</b>이제는 그 이야기를 전할 사람을 키우고 싶습니다.</span></button><button data-i="23"><img class="" src="assets/meet.webp" alt=""><span><b>24</b>대표가 먼저 할 일은 팀의 불안을 줄이는 겁니다.</span></button><button data-i="24"><img class="" src="assets/notebook.webp" alt=""><span><b>25</b>어제 뭐가 제일 불편했어요?</span></button><button data-i="25"><img class="fit" src="assets/book4.jpg" alt=""><span><b>26</b>누가 누구와 연결되나요?</span></button><button data-i="26"><img class="fit" src="assets/book3.jpg" alt=""><span><b>27</b>시작을 돕는 제약을 하나만 둔다면?</span></button><button data-i="27"><img class="fit" src="assets/book5.jpg" alt=""><span><b>28</b>한 달 뒤에도 기억할 순간은 언제일까요?</span></button><button data-i="28"><img class="" src="assets/typing.webp" alt=""><span><b>29</b>계속 미뤄 온 일을 하나만 적어보세요.</span></button><button data-i="29"><img class="" src="assets/sky.webp" alt=""><span><b>30</b>오늘 밤 11시 59분까지 누구에게 뭘 보낼 건가요?</span></button><button data-i="30"><img class="" src="assets/path.webp" alt=""><span><b>31</b>오늘은 여러분이 한 사람의 첫 독자가 되어 주세요.</span></button></div></dialog><div id="status" role="status"></div>
-<script>'use strict';
-const $=id=>document.getElementById(id);
-const pages=[...document.querySelectorAll('.page')], total=pages.length;
-const pad=x=>String(x).padStart(2,'0');
-const menu=$('menu'), deck=$('deck');
-let cur=0, start=null;
-function hashIndex(){
- const match=location.hash.match(/^#(\d+)$/);
- return match? Math.max(0,Math.min(total-1,Number(match[1])-1)):0;
-}
-function go(index,update=true){
- const n=Math.max(0,Math.min(total-1,index));
- pages[cur].hidden=true;
- cur=n;pages[n].hidden=false;
- $('num').textContent=pad(n+1);$('fill').style.width=(n+1)*100/total+'%';
- $('prev').disabled=n===0;$('next').disabled=n===total-1;
- $('show').setAttribute('aria-label','전체 슬라이드 열기. '+total+'장 중 '+(n+1)+'장');
- $('section').textContent=pages[n].dataset.chapter;
- if(update&&location.hash!=='#'+(n+1)){
-  try{history.replaceState(null,'','#'+(n+1))}catch{location.hash=String(n+1)}
- }
-}
-function openMenu(){
- if(menu.open){menu.close();return}
- const opts=[...$('list').children];
- opts.forEach((a,i)=>{if(i===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- menu.showModal();opts[cur].focus({preventScroll:true});opts[cur].scrollIntoView({block:'center',behavior:'instant'})
-}
-function flash(message){$('status').textContent=message;setTimeout(()=>{$('status').textContent=''},3200)}
-async function fullscreen(){
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
- catch{flash('이 브라우저에서는 전체 화면으로 전환할 수 없어요.')}
-}
-if(!document.fullscreenEnabled)$('fullwrap').hidden=true;
-document.addEventListener('fullscreenchange',()=>{
- const label=document.fullscreenElement?'전체 화면 종료 (F)':'전체 화면 (F)';
- $('full').setAttribute('aria-label',label);$('full').title=label;
- $('expand').setAttribute('d',document.fullscreenElement?'M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
-});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){menu.close();go(Number(b.dataset.i))}});
-$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-$('show').onclick=openMenu;$('cancel').onclick=()=>menu.close();$('full').onclick=fullscreen;
-window.addEventListener('hashchange',()=>go(hashIndex(),false));
-document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='m'||e.key==='M'){e.preventDefault();openMenu();return}
- if(menu.open)return;
- if(e.key===' '&&e.target.closest('button,a')&&e.target.matches(':focus-visible'))return;
- switch(e.key){
-  case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':go(cur+1);break;
-  case 'ArrowLeft':case 'ArrowUp':case 'PageUp':case 'Backspace':go(cur-1);break;
-  case 'Home':go(0);break;case 'End':go(total-1);break;
-  case 'f':case 'F':if(document.fullscreenEnabled)fullscreen();break;
-  default:return
- }
- e.preventDefault()
-});
-deck.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
-deck.addEventListener('touchend',e=>{
- if(!start||e.touches.length||window.visualViewport?.scale>1.05)return;
- const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
- if(Math.abs(dx)>44&&Math.abs(dx)>1.5*Math.abs(dy)){go(cur+(dx<0?1:-1))}
- start=null
-},{passive:true});
-deck.addEventListener('touchcancel',()=>start=null,{passive:true});
-go(hashIndex(),false);
-</script></body></html>
+<section class="slide s-chapter" id="s4" data-at="03:00">
+  <figure class="media"><img src="assets/img/runway.jpg" alt="1%CLUB이 취재한 패션쇼 현장" decoding="async"></figure>
+  <div class="plate">
+    <h2>1%CLUB은 무엇을 하는 회사인가</h2>
+  </div>
+  <ul class="notes">
+    <li>1장, 4분. 숫자는 오늘 오전 조회 기준입니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s5" data-at="03:20">
+  <div class="ambient" style="background-image:url('assets/img/kr-cologne.jpg')"></div>
+  <figure class="media"><img src="assets/img/kr-cologne.jpg" alt="@1club.kr 게시물: 14번의 폭격을 버틴 악마의 성당" decoding="async"></figure>
+  <div class="plate">
+    <h2>콘텐츠로 브랜드와 고객을 연결합니다</h2>
+    <p>럭셔리 매거진 @1club.kr에서 시작한 매거진 회사입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>회사 목적 한 문장. 매거진을 직접 만들고, 그 신뢰 위에 광고, 채널 운영, 행사를 더합니다.</li>
+    <li>사진은 @1club.kr 게시물 ‘14번의 폭격을 버틴 악마의 성당’.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s6" data-at="04:10">
+  <div class="ambient" style="background-image:url('assets/img/mfk-jindo.jpg')"></div>
+  <figure class="media"><img src="assets/img/mfk-jindo.jpg" alt="MyFirstKorea 중국어 게시물: 진도 바닷길" decoding="async"></figure>
+  <div class="plate">
+    <h2>한국어로 시작해 <br class="st">네 언어로 발행합니다</h2>
+    <ul class="chan">
+      <li><span aria-hidden="true">🇰🇷</span><span>@1club.kr</span><b>31.3만</b></li>
+      <li><span aria-hidden="true">🌎</span><span>@myfirstkorea</span><b>11.5만</b></li>
+      <li><span aria-hidden="true">🇯🇵</span><span>@1club.jp</span><b>2.9만</b></li>
+      <li><span aria-hidden="true">🇨🇳</span><span>샤오홍슈</span><b>두 채널</b></li>
+    </ul>
+    <p class="by">인스타그램 팔로워 · 2026.12.20 조회</p>
+  </div>
+  <ul class="notes">
+    <li>인스타그램 세 채널을 합치면 45.7만 명입니다(단순 합산).</li>
+    <li>@myfirstkorea는 한국에 오는 외국인을 위한 영문 매체. 사진은 중국어로 낸 ‘진도 바닷길’ 게시물.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s7" data-at="05:00">
+  <div class="ambient" style="background-image:url('assets/img/jp-water.jpg')"></div>
+  <figure class="media"><img src="assets/img/jp-water.jpg" alt="@1club.jp 일본어 게시물: 물의 미술관" decoding="async"></figure>
+  <div class="plate">
+    <h2>한 달에 <em>1억 번</em> 조회됩니다</h2>
+    <p>전 채널을 합친 월평균 조회수입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>성수동의 작은 팀이 만드는 숫자라는 점을 말하기.</li>
+    <li>사진은 @1club.jp의 일본어 게시물.</li>
+  </ul>
+</section>
+
+<section class="slide s-board" id="s8" data-at="05:40">
+  <div class="ambient" style="background-image:url('assets/img/clients.jpg')"></div>
+  <figure class="media"><img src="assets/img/clients.jpg" alt="함께 일한 브랜드 로고: 페라리, 포르쉐, 롤스로이스, 디올, LVMH, 그랜드 하얏트, KEF, 현대백화점 등 서른 곳" decoding="async"></figure>
+  <div class="plate">
+    <h2>럭셔리 브랜드가 함께 일하는 매체가 됐습니다</h2>
+    <p>차, 패션, 주류, 호텔, 리빙까지 서른 곳 넘는 브랜드와 일했습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>페라리, 포르쉐, 롤스로이스, 디올, LVMH, 그랜드 하얏트, KEF, 현대백화점.</li>
+    <li>롤스로이스 모터카 서울, KEF, 한화금융 PLUS는 채널 운영까지 맡고 있습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split wide" id="s9" data-at="06:20">
+  <div class="ambient" style="background-image:url('assets/img/blueprint.jpg')"></div>
+  <figure class="media"><img src="assets/img/blueprint.jpg" alt="손으로 그린 사업 구조: 트래픽에서 광고, 행사, 커머스를 거쳐 브랜드로" decoding="async"></figure>
+  <div class="plate">
+    <h2>트래픽이 모든 수익의 출발점입니다</h2>
+    <p>매체가 커지면 광고, 행사, 커머스가 함께 커집니다. 제가 손으로 그린 사업 구조입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>왼쪽이 매체(트래픽), 가운데가 광고, 행사, 커머스, 오른쪽이 브랜드.</li>
+    <li>질문(미디어에서 멤버십, 공간으로 가는 순서): 2장 뒤쪽에서 답합니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-chapter" id="s10" data-at="07:10">
+  <figure class="media"><img src="assets/img/brandbook.jpg" alt="HANDAL, 1%CLUB 브랜드북 표지" decoding="async"></figure>
+  <div class="plate">
+    <h2>한달어스에서 1%CLUB까지</h2>
+  </div>
+  <ul class="notes">
+    <li>2장, 11분. 오늘 가장 길게 쓰는 구간.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s11" data-at="07:30">
+  <div class="ambient" style="background-image:url('assets/img/kr-flight.jpg')"></div>
+  <figure class="media"><img src="assets/img/kr-flight.jpg" alt="@1club.kr 게시물: 우리 비행기 도착지는 비밀입니다" decoding="async"></figure>
+  <div class="plate">
+    <h2>수석으로 졸업했는데, 인생은 그대로였습니다</h2>
+    <p>“인풋만 있고 아웃풋은 없었던 거죠.” 창업가를 꿈꾸거나 결심한 적은 없었습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>아동가족학과, 심리상담가 지망. 학점 4.41로 수석 졸업했지만 배운 것을 써 본 적이 없었습니다.</li>
+    <li>주 1권 서평 모임에서 ‘혼자 못 하는 건 같이 하면 된다’를 처음 겪었습니다.</li>
+    <li>발리에서 쓴 「이번 달까지만 일할게요. 발리 가야 돼서요」 이야기는 본인 말로.</li>
+    <li>질문(꿈과 사명을 찾는 법): 처음부터 있지 않았다는 답의 시작.</li>
+  </ul>
+</section>
+
+<section class="slide s-split" id="s12" data-at="08:30">
+  <div class="ambient" style="background-image:url('assets/img/handal.jpg')"></div>
+  <figure class="media"><img src="assets/img/handal.jpg" alt="한달어스 로고: Handal.us, Make me and Connect us" decoding="async"></figure>
+  <div class="plate">
+    <h2>30일 동안 매일 쓰는 <br class="st">모임 ‘한달’을 <br class="st">만들었습니다</h2>
+    <p>“다른 곳에선 못 써도 여기선 쓴다.” 글 쓰는 놀이터였습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>그 전에는 스튜디오와 모임 공간을 빌려주는 일을 했습니다. 거기서 열던 독서모임이 ‘한달 쓰기’가 됐습니다.</li>
+    <li>첫 기수 26명. 30일 중 27일을 못 채우면 다음 기수에 들어올 수 없는 규칙. 2020년 3월 법인 설립.</li>
+    <li>질문(커뮤니티 유입과 유지): 처음엔 기존 멤버 추천으로만 받았고, 엄격한 규칙이 사람을 남겼습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split wide flip" id="s13" data-at="09:20">
+  <div class="ambient" style="background-image:url('assets/img/handal-web.jpg')"></div>
+  <figure class="media" style="--pos:0% 50%"><img src="assets/img/handal-web.jpg" alt="2022년 1월 한달어스 홈페이지: 정규 19기 모집 중" decoding="async"></figure>
+  <div class="plate">
+    <h2>혼자 하면 100명 중 5명, 함께 하면 <em>93명</em></h2>
+    <p>당시 저희가 말하던 완주율입니다. 화면은 2022년 1월, 정규 19기를 모집하던 한달어스입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>2020년 원티드와 연 직장인 글쓰기에는 250명쯤 신청했습니다.</li>
+    <li>2022년 1월 기수는 도전 190개 중 181개가 첫날을 완료했습니다.</li>
+    <li>커뮤니티 조언 한 줄: 가장 좋은 모객은 사람을 통한 자발적 확대였습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s14" data-at="10:10">
+  <div class="ambient" style="background-image:url('assets/img/fireworks.jpg')"></div>
+  <figure class="media"><img src="assets/img/fireworks.jpg" alt="한화금융 PLUS 게시물: 서울세계불꽃축제 현장의 불꽃" decoding="async"></figure>
+  <div class="plate">
+    <h2>데모데이에서 우승했고, 투자도 받았습니다</h2>
+    <p>2021년 7월 디캠프 디데이 우승, 12월 ‘유니콘하우스’ 결승. 투자는 그 직후였습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>가장 잘 풀리던 때. 여기까지가 오르막이었습니다.</li>
+    <li>질문(처음부터 사업을 염두에 뒀는가): 모임으로 시작했고, 사업이 된 건 그다음입니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s15" data-at="11:00">
+  <div class="ambient" style="background-image:url('assets/img/maze.jpg')"></div>
+  <figure class="media"><img src="assets/img/maze.jpg" alt="궁전 같은 건물 앞의 미로 정원" decoding="async"></figure>
+  <div class="plate">
+    <h2>그리고 <em>15개월</em> 동안 <br class="st">헤맸습니다</h2>
+    <p>한달은 시작하기엔 좋았지만, 그다음을 또 사게 만들기는 어려웠습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>투자받은 뒤 크게 자랄 사업을 찾는 데 15개월이 걸렸습니다.</li>
+    <li>선배 창업가에게 들은 말: 시작하는 마음으로는 좋은데, 그다음에 또 사기는 어렵다.</li>
+    <li>질문(가장 어려웠던 난관): 이 15개월. 어떻게 버텼는지는 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s16" data-at="12:00">
+  <div class="ambient" style="background-image:url('assets/img/slowage.jpg')"></div>
+  <figure class="media"><img src="assets/img/slowage.jpg" alt="SLOWAGE CLUB 이미지: 운동복 차림의 몸" decoding="async"></figure>
+  <div class="plate">
+    <h2 class="sm">사람은 머리로는 나아지고 싶어 하지만, 몸은 편하고 싶어 합니다</h2>
+    <p>2022년 5월에 적은 메모입니다. 한달은 본성을 거스르는 사업이었습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>좋은 일이라는 것과 계속 팔린다는 것은 다른 문제였습니다.</li>
+    <li>질문(철학과 수익성의 균형): 좋은 뜻만으로는 재구매가 생기지 않았습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s17" data-at="12:50">
+  <div class="ambient" style="background-image:url('assets/img/tennis.jpg')"></div>
+  <figure class="media"><img src="assets/img/tennis.jpg" alt="잔디 코트 위의 테니스 라켓과 공" decoding="async"></figure>
+  <div class="plate">
+    <h2>브랜드 세 개를 동시에 돌렸습니다</h2>
+    <p>목적은 재밌게 돈 벌 수 있는 놈을 찾는 것, 원칙은 되는 놈만 살리는 것이었습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>2023년 2월 메모 그대로입니다. 어떤 세 개였는지는 본인 말로.</li>
+    <li>2022년 가을에는 크리에이터들과 실물 매거진 1,000부를 찍었습니다. 매거진의 씨앗.</li>
+    <li>질문(더 발전시킬지, 전환할지): 하나를 붙들고 고민하지 않고 여러 개를 깔아 놓고 숫자를 봤습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s18" data-at="13:40">
+  <div class="ambient" style="background-image:url('assets/img/rolls-emblem.jpg')"></div>
+  <figure class="media"><img src="assets/img/rolls-emblem.jpg" alt="롤스로이스 엠블럼" decoding="async"></figure>
+  <div class="plate">
+    <h2>2022년 12월, 다음 해 목표를 세 줄 적었습니다</h2>
+    <p>그중 두 줄이 ‘매거진 브랜드로 3개월 안에 매출’과 ‘럭셔리 브랜드에게 협업 제안받기’였습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>나머지 한 줄은 ‘숏폼 챌린지 국내 매출 1위’. 결과는 본인 말로.</li>
+    <li>1%CLUB 인스타그램은 그해 12월에 시작했습니다.</li>
+    <li>질문(럭셔리 매거진에서 기회를 본 계기): 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s19" data-at="14:30">
+  <figure class="media"><img src="assets/img/dinner.jpg" alt="꽃과 와인잔이 놓인 어두운 저녁 식탁" decoding="async"></figure>
+  <div class="plate">
+    <h2><em>55일째</em>에 난 첫 매출은 전부 기부했습니다</h2>
+    <p>3개월 안에 매출이 없으면 접으려던 브랜드였습니다. 튀르키예 지진 구호에 보냈습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>2023년 2월 2일 첫 매출. 런칭 55일 만이었습니다.</li>
+    <li>그때 쓴 말: 역설적이지만 첫 매출을 기부하기로 했습니다.</li>
+    <li>왜 기부했는지는 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s20" data-at="15:30">
+  <div class="ambient" style="background-image:url('assets/img/kr-grotto.jpg')"></div>
+  <figure class="media"><img src="assets/img/kr-grotto.jpg" alt="@1club.kr 게시물: 악마가 살던 로마 황제의 수영장" decoding="async"></figure>
+  <div class="plate">
+    <h2>2023년 2월 1만, 10월 10만, 지금 31만</h2>
+    <p>@1club.kr 팔로워입니다. 처음 여덟 달이 가장 가팔랐습니다.</p>
+    <p class="by">2026.12.20 조회 313,135명</p>
+  </div>
+  <ul class="notes">
+    <li>30만은 2026년에 넘었습니다.</li>
+    <li>질문(폭발 성장기의 의사결정, 다시 해도 재현되는가): 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall contain" id="s21" data-at="16:20">
+  <div class="ambient" style="background-image:url('assets/img/members.jpg')"></div>
+  <figure class="media"><img src="assets/img/members.jpg" alt="1%CLUB 멤버 전용 페이지 화면" decoding="async"></figure>
+  <div class="plate">
+    <h2 class="sm">팔로워 2만 명일 때 적어 둔 순서: 매체, 도구, 멤버십, 공간</h2>
+    <p>2023년 3월의 메모입니다. 지금도 첫 번째인 매체를 키우고 있습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>① 매체 성장과 광고 ② 콘텐츠 제작 도구 ③ 프라이빗 멤버십 ④ 멤버십 기반 공간.</li>
+    <li>질문(미디어, 멤버십, 공간의 순서와 이유): 트래픽이 뿌리라서 매체가 먼저입니다.</li>
+    <li>저는 공간을 빌려주는 일로 시작했습니다. 공간으로 돌아가는 이야기는 본인 판단으로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s22" data-at="17:10">
+  <div class="ambient" style="background-image:url('assets/img/mfk-hyperloop.jpg')"></div>
+  <figure class="media"><img src="assets/img/mfk-hyperloop.jpg" alt="MyFirstKorea 게시물: Seoul To Busan In 20 Minutes" decoding="async"></figure>
+  <div class="plate">
+    <h2>같은 해, 외국인을 위한 한국 매체를 열었습니다</h2>
+    <p>@myfirstkorea는 11.5만, 일본어판 @1club.jp는 2.9만 명이 됐습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>2023년 8월 MyFirstKorea, 10월 @1club.jp.</li>
+    <li>매체 하나가 되는 방식을 알고 나니 다음 매체는 더 빨리 열 수 있었습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-chapter" id="s23" data-at="18:00">
+  <figure class="media" style="--pos:50% 24%"><img src="assets/img/wintergarden.jpg" alt="눈 덮인 정원과 건물" decoding="async"></figure>
+  <div class="plate">
+    <h2>그 과정에서 배운 것</h2>
+  </div>
+  <ul class="notes">
+    <li>3장, 6분. 다섯 가지를 말합니다.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s24" data-at="18:20">
+  <figure class="media"><img src="assets/img/tailor.jpg" alt="원단을 자르는 재단사의 흑백 사진" decoding="async"></figure>
+  <div class="plate">
+    <h2>시작하기 전에 접는 기준부터 정합니다</h2>
+    <p>1%CLUB의 기준은 ‘3개월 안에 매출’이었습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>기준 없이 버틴 시간이 15개월, 기준을 정하고 시작한 1%CLUB은 55일 만에 답이 나왔습니다.</li>
+    <li>질문(발전시킬지, 전환할지 가르는 기준): 시작 전에 날짜와 숫자를 적어 둡니다.</li>
+    <li>질문(아이템 선정 기준): 재밌는가, 돈이 되는가, 석 달 안에 확인할 수 있는가.</li>
+  </ul>
+</section>
+
+<section class="slide s-quote" id="s25" data-at="19:30">
+  <figure class="media" style="--pos:50% 64%"><img src="assets/img/hanok.jpg" alt="@1club.kr 게시물: 밤의 한옥 결혼식" decoding="async"></figure>
+  <div class="plate">
+    <h2>“돈이 될까? <br class="rd">안 되면 기회가 될까?”</h2>
+    <p>지금도 모든 제안을 이 두 질문으로 봅니다.</p>
+  </div>
+  <ul class="notes">
+    <li>둘 다 아니면 하지 않습니다.</li>
+    <li>질문(철학과 수익성의 균형, 매체 신뢰와 광고주 요구): 이 두 질문이 기준입니다. 실제 사례 하나는 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s26" data-at="20:40">
+  <div class="ambient" style="background-image:url('assets/img/harlan.jpg')"></div>
+  <figure class="media"><img src="assets/img/harlan.jpg" alt="촛불과 와인병이 놓인 테이스팅 테이블" decoding="async"></figure>
+  <div class="plate">
+    <h2>먼저 주고, 나중에 팝니다</h2>
+    <p>당장 매출이 안 되는 일도 기회로 봅니다. 회사 10원칙의 두 번째입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>사진은 저희가 연 할란 에스테이트 테이스팅 자리.</li>
+    <li>먼저 내어준 사람에게 되갚는 감사 디너도 같은 생각에서 합니다.</li>
+    <li>첫 번째 원칙은 ‘속도가 신뢰다’. 모든 제안은 2영업일 안에 회신합니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split" id="s27" data-at="21:50">
+  <div class="ambient" style="background-image:url('assets/img/one-percent.jpg')"></div>
+  <figure class="media"><img src="assets/img/one-percent.jpg" alt="1% 심볼" decoding="async"></figure>
+  <div class="plate">
+    <h2>상위 20% 실력 몇 가지를 합치면 1%를 이깁니다</h2>
+    <p>한 분야에서 1%가 되기는 어렵습니다. 2022년 8월의 메모입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>본인의 조합이 무엇인지는 본인 말로.</li>
+    <li>질문(20대 초반으로 돌아간다면): 본인 말로. 한 가지 1등보다 조합을 먼저 만들라는 답이 가능합니다.</li>
+    <li>질문(지금까지 만난 가장 뛰어난 사람): 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s28" data-at="23:00">
+  <div class="ambient" style="background-image:url('assets/img/upperhouse.jpg')"></div>
+  <figure class="media"><img src="assets/img/upperhouse.jpg" alt="@1club.kr 게시물: 홍콩 어퍼하우스 호텔 객실" decoding="async"></figure>
+  <div class="plate">
+    <h2>“상상하지 못하면, 욕망할 수 없다.”</h2>
+    <p>2023년 3월에 적은 비전입니다. 추구할 만한 선택지를 보여 주는 일을 합니다.</p>
+  </div>
+  <ul class="notes">
+    <li>럭셔리를 다루는 이유. 삶의 질을 높이고 싶은 사람에게 선택지를 보여 줍니다.</li>
+    <li>질문(꿈과 사명을 찾는 법): 사명은 하다가 적게 됐습니다. 1%CLUB을 시작하고 석 달 뒤에 쓴 문장입니다.</li>
+    <li>질문(계속하게 만드는 동력): 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-chapter" id="s29" data-at="24:20">
+  <figure class="media"><img src="assets/img/fashionshow.jpg" alt="붉은 드레스를 입은 모델이 걷는 런웨이" decoding="async"></figure>
+  <div class="plate">
+    <h2>요즘 중요하게 생각하는 것</h2>
+  </div>
+  <ul class="notes">
+    <li>4장, 6분.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s30" data-at="24:40">
+  <div class="ambient" style="background-image:url('assets/img/forever-mag.jpg')"></div>
+  <figure class="media"><img src="assets/img/forever-mag.jpg" alt="FOREVER MAG 이미지: 코트 위의 러너" decoding="async"></figure>
+  <div class="plate">
+    <h2>지금의 한 가지: 매체를 하나 더 키운다</h2>
+    <p>매체가 뿌리라서 나머지 사업이 따라옵니다. 자사 매체를 50개 넘게 늘리려 합니다.</p>
+  </div>
+  <ul class="notes">
+    <li>뷰티, 웰니스, 롱제비티 매거진을 준비하고 있습니다. 사진은 그중 하나.</li>
+    <li>질문(팔로워 0명에서 다시 시작한다면): 본인 말로. 기록에 남은 답은 ‘매체부터’입니다.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s31" data-at="25:40">
+  <figure class="media"><img src="assets/img/capella.jpg" alt="해 질 녘 창가에 차려진 긴 식탁" decoding="async"></figure>
+  <div class="plate">
+    <h2>회사 일의 많은 부분을 AI 에이전트가 합니다</h2>
+    <p>문의 분류와 회신 초안, 광고 운영, 아침저녁 브리핑까지 100개 넘는 자동 작업이 매일 돕니다.</p>
+  </div>
+  <ul class="notes">
+    <li>직원은 슬랙에서 AI 비서에게 한국어, 영어, 일본어로 일을 맡깁니다.</li>
+    <li>메일 발송 같은 바깥 행동은 제가 승인합니다. 사람은 판단과 관계에 시간을 씁니다.</li>
+    <li>질문(창업하고 가장 크게 바뀐 생각): 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s32" data-at="26:50">
+  <div class="ambient" style="background-image:url('assets/img/f1.jpg')"></div>
+  <figure class="media"><img src="assets/img/f1.jpg" alt="@1club.kr 게시물: F1 싱가포르에서 만난 남자들" decoding="async"></figure>
+  <div class="plate">
+    <h2>AI가 쉽게 만들수록, <br class="st">현장이 해자가 됩니다</h2>
+    <p>저희 릴스는 전부 직접 가서 촬영합니다. 쌓인 매체와 사람 사이의 관계도 복사되지 않습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>F1 싱가포르를 사흘 취재한 게시물 8편이 231만 번 조회됐습니다.</li>
+    <li>질문(AI 시대의 해자): 매체, 크리에이터, 브랜드와의 관계처럼 시간이 쌓아 주는 자산.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s33" data-at="28:00">
+  <div class="ambient" style="background-image:url('assets/img/beauty-paper.jpg')"></div>
+  <figure class="media"><img src="assets/img/beauty-paper.jpg" alt="BEAUTY PAPER 이미지: 윙크하는 모델" decoding="async"></figure>
+  <div class="plate">
+    <h2>내년에는 사람을 키웁니다</h2>
+    <p>크리에이터를 육성하는 휴먼 IP에 집중할 계획입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>매체는 공신력을 만들고, 사람은 롤모델이 됩니다.</li>
+    <li>함께할 크리에이터를 찾고 있다는 말을 여기서.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s34" data-at="29:00">
+  <div class="ambient" style="background-image:url('assets/img/wine-table.jpg')"></div>
+  <figure class="media"><img src="assets/img/wine-table.jpg" alt="아치 창 옆에 촛불을 켠 긴 식탁" decoding="async"></figure>
+  <div class="plate">
+    <h2>함께 성장하는 사람과 일합니다</h2>
+    <p>전 직원 1:1은 사전 질문 14개로 시작합니다. 점심 뒤 30분은 각자 공부하는 시간으로 비워 둡니다.</p>
+  </div>
+  <ul class="notes">
+    <li>질문(전 직원 1:1에서 나누는 이야기와 걸리는 시간): 본인 말로.</li>
+    <li>질문(팀원 동기부여와 조직문화): 10원칙의 아홉 번째가 이 문장입니다.</li>
+    <li>한달어스 때는 매일 아침 팀이 감사일기를 같이 썼습니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-chapter" id="s35" data-at="30:10">
+  <figure class="media" style="--pos:50% 16%"><img src="assets/img/chapel.jpg" alt="별이 쏟아지는 듯한 천장의 예식장" decoding="async"></figure>
+  <div class="plate">
+    <h2>왜 콘텐츠인가</h2>
+  </div>
+  <ul class="notes">
+    <li>5장, 5분.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s36" data-at="30:30">
+  <div class="ambient" style="background-image:url('assets/img/kr-sphere.jpg')"></div>
+  <figure class="media"><img src="assets/img/kr-sphere.jpg" alt="@1club.kr 게시물: 거대한 눈이 비친 스피어" decoding="async"></figure>
+  <div class="plate">
+    <h2 class="sm">고를 것이 너무 많은 시대, <br class="st">사람들은 골라 주는 곳을 <br class="st">찾습니다</h2>
+    <p>제품도 브랜드도 플랫폼도 넘칩니다. 무엇에 관심을 둘지 골라 주는 일이 사업이 됐습니다.</p>
+  </div>
+  <ul class="notes">
+    <li>매체는 공신력을, 사람은 롤모델을 만듭니다.</li>
+    <li>AI로 콘텐츠가 더 많아질수록 골라 주는 일의 값은 올라갑니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s37" data-at="31:30">
+  <div class="ambient" style="background-image:url('assets/img/kr-egoista.jpg')"></div>
+  <figure class="media"><img src="assets/img/kr-egoista.jpg" alt="@1club.kr 게시물: 람보르기니의 전투기 1,638억에 팔렸다" decoding="async"></figure>
+  <div class="plate">
+    <h2>익숙함 80, 신선함 20</h2>
+    <p>아는 이름에 몰랐던 사실 하나를 붙입니다. 전부 새로우면 공감받지 못하고, 전부 익숙하면 넘겨 버립니다.</p>
+  </div>
+  <ul class="notes">
+    <li>사진이 예시입니다. 람보르기니(아는 이름)에 전투기와 1,638억(몰랐던 사실).</li>
+    <li>바탕이 된 책은 『생각이 돈이 되는 순간』. 뒤에서 다시 나옵니다.</li>
+    <li>질문(대중이 원하는 콘텐츠와 내가 만들고 싶은 콘텐츠): 80은 독자가 아는 것, 20이 우리가 하고 싶은 것.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall" id="s38" data-at="32:40">
+  <div class="ambient" style="background-image:url('assets/img/ryukyu.jpg')"></div>
+  <figure class="media"><img src="assets/img/ryukyu.jpg" alt="@1club.kr 게시물: 서울에서 2시간이면 도착하는 일본 지상낙원" decoding="async"></figure>
+  <a class="src" href="https://www.instagram.com/p/DN0agfZUi0i/" target="_blank" rel="noopener">원본 게시물<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  <div class="plate">
+    <h2>호텔 소개 한 편이 <em>328만 번</em> 조회됐습니다</h2>
+    <p>좋아요 2만, 저장 4만, 공유 3.7만. 저장과 공유가 좋아요의 두 배 가까이였습니다.</p>
+    <p class="by">오키나와 류큐 호텔 · 2026.10.1 조회</p>
+  </div>
+  <ul class="notes">
+    <li>좋아요보다 저장과 공유를 봅니다. 다시 보거나 누군가에게 보내고 싶은 글인가.</li>
+    <li>잘된 한 편이지 평균은 아니라는 점도 말하기.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s39" data-at="33:40">
+  <div class="ambient" style="background-image:url('assets/img/kef.jpg')"></div>
+  <figure class="media"><img src="assets/img/kef.jpg" alt="@1club.kr 게시물: KEF 스피커 라인업" decoding="async"></figure>
+  <div class="plate">
+    <h2>광고도 구독자가 좋아할 콘텐츠여야 합니다</h2>
+    <p>기준은 하나입니다. 독자가 저장하고 공유할 이유가 있는가.</p>
+  </div>
+  <ul class="notes">
+    <li>사진은 KEF와 만든 게시물.</li>
+    <li>질문(독자가 원하는 것과 광고주가 원하는 것이 부딪칠 때): 독자 쪽에 섭니다. 독자가 떠나면 광고주에게 줄 것도 없어집니다.</li>
+    <li>질문(매체 신뢰와 광고주 요구): 거절했거나 고쳐서 낸 실제 사례는 본인 말로.</li>
+  </ul>
+</section>
+
+<section class="slide s-quote" id="s40" data-at="34:50">
+  <figure class="media" style="--pos:50% 72%"><img src="assets/img/banyan.jpg" alt="@1club.kr 게시물: 꽃으로 덮인 호텔 예식장" decoding="async"></figure>
+  <div class="plate">
+    <h2>“콘텐츠가 신뢰가 되고, <br class="st">신뢰가 비즈니스가 됩니다.”</h2>
+    <p>그래서 콘텐츠입니다.</p>
+  </div>
+  <ul class="notes">
+    <li>한달어스 때 배운 것: 누구에게나 콘텐츠가 있습니다.</li>
+    <li>5장 마무리. 책으로 넘어갑니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall contain s-book" id="s41" data-at="35:30">
+  <div class="ambient" style="background-image:url('assets/img/book-creative-curve.jpg')"></div>
+  <figure class="media"><img src="assets/img/book-creative-curve.jpg" alt="책 표지: 생각이 돈이 되는 순간" decoding="async"></figure>
+  <div class="plate">
+    <h2>『생각이 돈이 되는 순간』</h2>
+    <p>앨런 개닛. 익숙함과 새로움 사이의 지점을 설명한 책입니다. 저희 입사 전 필독서입니다.</p>
+    <p class="by">표지: 알라딘</p>
+  </div>
+  <ul class="notes">
+    <li>6장, 3분. 네 권 모두 팀에 권한 책입니다.</li>
+    <li>원제는 The Creative Curve.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall contain s-book" id="s42" data-at="36:20">
+  <div class="ambient" style="background-image:url('assets/img/book-i-am-story.jpg')"></div>
+  <figure class="media"><img src="assets/img/book-i-am-story.jpg" alt="책 표지: 아이 엠 스토리" decoding="async"></figure>
+  <div class="plate">
+    <h2>『아이 엠 스토리』</h2>
+    <p>하대석. 내 안의 이야기를 꺼내 콘텐츠로 만드는 법을 다룹니다. 입사 전 필독서 두 권 중 하나입니다.</p>
+    <p class="by">표지: 알라딘</p>
+  </div>
+  <ul class="notes">
+    <li>누구에게나 콘텐츠가 있다는 말과 이어집니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall contain s-book" id="s43" data-at="37:00">
+  <div class="ambient" style="background-image:url('assets/img/book-one-thing.jpg')"></div>
+  <figure class="media"><img src="assets/img/book-one-thing.jpg" alt="책 표지: 원씽" decoding="async"></figure>
+  <div class="plate">
+    <h2>『원씽』</h2>
+    <p>게리 켈러. 하고 싶은 게 많을수록 한 가지를 고르게 해 줍니다.</p>
+    <p class="by">표지: 알라딘</p>
+  </div>
+  <ul class="notes">
+    <li>앞에서 말한 ‘매체를 하나 더 키운다’가 이 책의 방식입니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall contain s-book" id="s44" data-at="37:40">
+  <div class="ambient" style="background-image:url('assets/img/book-10x.jpg')"></div>
+  <figure class="media"><img src="assets/img/book-10x.jpg" alt="책 표지: 10배의 법칙" decoding="async"></figure>
+  <div class="plate">
+    <h2>『10배의 법칙』</h2>
+    <p>그랜트 카돈. 이번 달 팀에 낸 첫 독서 과제입니다.</p>
+    <p class="by">표지: 알라딘</p>
+  </div>
+  <ul class="notes">
+    <li>목표와 행동량을 열 배로 잡으라는 책입니다.</li>
+  </ul>
+</section>
+
+<section class="slide s-split tall flip" id="s45" data-at="38:20">
+  <div class="ambient" style="background-image:url('assets/img/drive.jpg')"></div>
+  <figure class="media"><img src="assets/img/drive.jpg" alt="운전대를 잡은 손" decoding="async"></figure>
+  <div class="plate">
+    <h2 class="sm">독립적으로 산다는 건, <br class="st">헤매는 시간을 <br class="st">견디는 일이었습니다</h2>
+    <p>많이 깔아 보고, 접는 기준을 정해 두고, 되는 것을 살리면 됩니다.</p>
+  </div>
+  <ul class="notes">
+    <li>처음의 질문으로 돌아가기: 눈치 안 보고 사는 법.</li>
+    <li>되고 싶은 사람: 정해진 길로 가지 않아도 잘 살 수 있구나, 하고 떠올릴 수 있는 사람.</li>
+    <li>여러분에게 15개월이 와도 괜찮다는 말로 끝내기.</li>
+  </ul>
+</section>
+
+<section class="slide s-end s-split tall" id="s46" data-at="39:30">
+  <div class="ambient" style="background-image:url('assets/img/rolls-dinner.jpg')"></div>
+  <figure class="media"><img src="assets/img/rolls-dinner.jpg" alt="해 질 녘 건물 앞에 선 롤스로이스" decoding="async"></figure>
+  <img class="logo" src="assets/1club-logo-official-white.png" alt="1%CLUB" width="1123" height="213">
+  <div class="plate">
+    <h2>질문 받겠습니다</h2>
+    <p>@1club.kr · 함께 일할 분도 찾고 있습니다</p>
+    <p class="more"><a href="https://tinyurl.com/1club-join" target="_blank" rel="noopener">채용 안내 보기</a></p>
+  </div>
+  <ul class="notes">
+    <li>남은 질문 받기.</li>
+    <li>채용 페이지 안내.</li>
+  </ul>
+</section>
+</main>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="hud" role="toolbar" aria-label="슬라이드 조작">
+  <button type="button" data-act="prev" aria-label="이전 장" title="이전 장 (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" data-act="next" aria-label="다음 장" title="다음 장 (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button type="button" data-act="overview" aria-label="전체 보기" title="전체 보기 (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+  <button type="button" data-act="notes" aria-label="발표 메모" title="발표 메모 (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></button>
+  <button type="button" data-act="full" aria-label="전체화면" title="전체화면 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<aside id="panel" class="panel" hidden aria-label="발표 메모">
+  <div class="clock"></div>
+  <ul class="cue"></ul>
+  <p class="hint">N 메모 닫기 · T 시계 시작과 초기화</p>
+</aside>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="assets/deck.js" defer></script>
+</body>
+</html>
