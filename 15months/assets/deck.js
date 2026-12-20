@@ -49,7 +49,10 @@
     const cols = window.innerWidth >= 1500 ? 5 : window.innerWidth >= 1000 ? 4 : 3;
     deck.style.setProperty('--cols', String(cols));
     const first = wraps[0].getBoundingClientRect().width;
-    if (first > 0) deck.style.setProperty('--o', String(first / 1280));
+    if (first > 0) {
+      deck.style.setProperty('--o', String(first / 1280));
+      deck.style.setProperty('--rowh', `${(first * 9) / 16}px`);
+    }
   }
 
   function go(n, opts) {

@@ -210,10 +210,10 @@ a.src:hover { color: #fff; border-color: rgba(255, 255, 255, .34); }
   }
 
   /* 전체 보기 */
-  body.is-overview .deck { overflow: auto; padding: 28px; display: grid; gap: 18px; grid-template-columns: repeat(var(--cols, 4), 1fr); align-content: start; }
+  body.is-overview .deck { overflow: auto; padding: 28px; display: grid; gap: 18px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); grid-auto-rows: var(--rowh, 180px); align-content: start; }
   body.is-overview .wrap {
     position: relative; left: auto; top: auto; transform: none;
-    width: 100%; height: auto; aspect-ratio: 16 / 9;
+    width: 100%; height: 100%;
     opacity: 1; visibility: visible; transition: none;
     border-radius: 14px; overflow: hidden; cursor: pointer;
     border: 1px solid rgba(255, 255, 255, .14);
@@ -281,7 +281,7 @@ a.src:hover { color: #fff; border-color: rgba(255, 255, 255, .34); }
   .s-board .media { aspect-ratio: 2 / 1; background: #000; }
   .s-board .media img { object-fit: contain; }
   .slide br.st { display: none; }
-  .s-board .plate, .s-split.wide .plate, .s-split.contain .plate { margin-top: 12px; }
+  .slide.s-board .plate, .slide.s-split.wide .plate, .slide.s-split.contain .plate { margin-top: 12px; }
   .s-end .more { margin-top: 14px; font-size: 16px; }
   .s-end .more a { color: var(--accent-soft); }
   .ambient { display: none; }
