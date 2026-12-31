@@ -1,17 +1,17 @@
 {
- "updatedAt": "2026-12-08T12:05:15.997101+09:00",
- "month": "2026-12",
+ "updatedAt": "2027-01-01T00:05:09.729370+09:00",
+ "month": "2027-01",
  "scope": "자체 집행 팔로워 성장 광고만 집계 (시승 리드 등 별도 캠페인 제외)",
  "accounts": [
   {
    "id": "oneclub",
    "label": "1%CLUB (@1club.kr)",
    "yesterday": {
-    "date": "2026-12-07",
+    "date": "2026-12-31",
     "spend": 0
    },
    "todayPartial": {
-    "date": "2026-12-08",
+    "date": "2027-01-01",
     "spend": 0
    },
    "mtdSpend": 0,
@@ -22,20 +22,20 @@
    "id": "rolls",
    "label": "롤스로이스 (@rollsroycecarsseoul)",
    "yesterday": {
-    "date": "2026-12-07",
-    "spend": 90039
+    "date": "2026-12-31",
+    "spend": 0
    },
    "todayPartial": {
-    "date": "2026-12-08",
-    "spend": 37836
+    "date": "2027-01-01",
+    "spend": 0
    },
-   "mtdSpend": 732453,
+   "mtdSpend": 0,
    "planDaily": 100000,
    "planNote": "챔피언 5만 + 신규 테스트 최대 5만 (통상 5~7만)"
   }
  ],
  "totals": {
-  "yesterday": 90039,
-  "mtdSpend": 732453
+  "yesterday": 0,
+  "mtdSpend": 0
  }
 }
